@@ -343,7 +343,7 @@ resort_model <- resort_hb_q3 %>%
       levels = c("Direct", "Corporate", "External", "Other")
     )
   ) %>%
-  select(is_canceled, lead_time_groups, market_channel) %>%
+  select(is_canceled, lead_time_groups, market_channel, adr) %>%
   drop_na()
 
 # Splitting the data 
@@ -353,7 +353,7 @@ resort_split <- initial_split(resort_model, prop = 0.80, strata = is_canceled)
 resort_train <- training(resort_split)
 resort_test <- testing(resort_split)
 
-resort_recipe <- recipe(is_canceled ~ lead_time_groups + market_channel, data = resort_train) %>%
+resort_recipe <- recipe(is_canceled ~ lead_time_groups + market_channel + adr, data = resort_train) %>%
   step_dummy(all_nominal_predictors())
 
 resort_mod <- logistic_reg() %>%
@@ -373,8 +373,8 @@ resort_preds <- predict(resort_fit, resort_test, type = "prob") %>%
 
 
 resort_preds %>%
-  select(is_canceled, lead_time_groups, market_channel, .pred_1) %>%
-  distinct()
+  select(is_canceled, lead_time_groups, market_channel, adr, .pred_1) %>%
+  head(10)
 
 resort_preds %>%
   roc_auc(truth = is_canceled, .pred_1)
