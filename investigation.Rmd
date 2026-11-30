@@ -306,7 +306,7 @@ library(ggplot2)
 ggplot(resort_risk_table, aes( x = lead_time_groups, y = market_channel, fill = cancellation_rate)) +
   geom_tile() +
   geom_text(
-    aes(label = paste0("$", sprintf("%.0f", mean_adr))),
+    aes(label = paste0("€", sprintf("%.0f", mean_adr))),
 color = "white",
 size = 4
   ) +
@@ -382,6 +382,24 @@ resort_preds %>%
 resort_preds %>%
   roc_curve(truth = is_canceled, .pred_1) %>%
   autoplot()
+
+# Findings summary
+
+pred_grid <- expand_grid(
+  market_channel = c("Direct", "External", "Corporate", "Other"),
+  lead_time_groups = c("Last Minute", "Short Term", "Medium Term", "Advance Term"),
+  adr = 100
+)
+
+pred_table <- augment(resort_fit, new_data = pred_grid) %>%
+  mutate(cancel_prob = paste0(sprintf("%.1f", .pred_1 * 100), "%")) %>%
+  select(market_channel, lead_time_groups, cancel_prob) %>%
+  pivot_wider(
+    names_from = lead_time_groups,
+    values_from = cancel_prob
+  )
+
+pred_table
 
 ```
 
