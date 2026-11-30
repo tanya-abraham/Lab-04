@@ -391,8 +391,9 @@ pred_grid <- expand_grid(
   adr = 100
 )
 
-pred_table <- augment(resort_fit, new_data = pred_grid) %>%
-  mutate(cancel_prob = paste0(sprintf("%.1f", .pred_1 * 100), "%")) %>%
+pred_table <- augment(resort_fit, pred_grid) %>%
+  mutate(cancel_prob = 
+           paste0(sprintf("%.1f", .pred_1 * 100), "%")) %>%
   select(market_channel, lead_time_groups, cancel_prob) %>%
   pivot_wider(
     names_from = lead_time_groups,
