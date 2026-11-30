@@ -262,8 +262,8 @@ resort_hb_q3 <- hotel_booking %>%
     lead_time <= 200 ~ "Medium Term",
     TRUE ~ "Advance Term"
   ),
-  booking_channel = case_when(
-    market_segment == "Online TA" | market_segment == "Offline TA" ~ "External",
+  market_channel = case_when(
+    market_segment == "Online TA" | market_segment == "Offline TA/TO" ~ "External",
     market_segment == "Direct" ~ "Direct",
     market_segment == "Corporate" ~ "Corporate",
     TRUE ~ "Other"
@@ -273,7 +273,7 @@ resort_hb_q3 <- hotel_booking %>%
 # Creating risk table 
 
 resort_risk_table <- resort_hb_q3 %>%
-  group_by(booking_channel, lead_time_groups) %>%
+  group_by(market_channel, lead_time_groups) %>%
   summarise(
     total_bookings = n(),
     total_canceled = sum(is_canceled),
@@ -299,21 +299,21 @@ resort_risk_table$lead_time_groups <- factor(
 
 
 library(ggplot2)
-ggplot(resort_risk_table, aes( x = lead_time_groups, y = booking_channel, fill = cancellation_rate)) +
+ggplot(resort_risk_table, aes( x = lead_time_groups, y = market_channel, fill = cancellation_rate)) +
   geom_tile() +
   geom_text(
     aes(label = paste0("$", sprintf("%.0f", mean_adr))),
 color = "white",
-size = 3.5
+size = 4
   ) +
   labs(
     title = "Risk Analysis for Resort Hotel",
     subtitle = "Tile colour shows cancellation rate (%); labels show mean ADR",
-    y = "Distribution Channels",
+    y = "Market Channels",
     x = "Booking Time",
     fill = "Cancellation Rate (%)"
   ) +
-  theme_gray() 
+  theme_minimal() 
 
 
 ```
@@ -330,19 +330,26 @@ library(tidymodels)
 resort_model <- resort_hb_q3 %>%
   mutate(
     is_canceled = factor(is_canceled, levels = c("1", "0")),
-    booking_channel = as.factor(booking_channel)
+    lead_time_groups = factor(
+      lead_time_groups,
+      levels = c("Last Minute", "Short Term", "Medium Term", "Advance Term")
+    ),
+    market_channel = factor(
+      market_channel,
+      levels = c("Direct", "Corporate", "External", "Other")
+    )
   ) %>%
-  select(is_canceled, lead_time_groups, booking_channel) %>%
+  select(is_canceled, lead_time_groups, market_channel) %>%
   drop_na()
 
 # Splitting the data 
 
 set.seed(123)
-resort_split <- initial_split(resort_model, prop = 0.80)
+resort_split <- initial_split(resort_model, prop = 0.80, strata = is_canceled)
 resort_train <- training(resort_split)
 resort_test <- testing(resort_split)
 
-resort_recipe <- recipe(is_canceled ~ lead_time_groups + booking_channel, data = resort_train) %>%
+resort_recipe <- recipe(is_canceled ~ lead_time_groups + market_channel, data = resort_train) %>%
   step_dummy(all_nominal_predictors())
 
 resort_mod <- logistic_reg() %>%
@@ -362,8 +369,8 @@ resort_preds <- predict(resort_fit, resort_test, type = "prob") %>%
 
 
 resort_preds %>%
-  select(is_canceled, lead_time_groups, booking_channel, .pred_1) %>%
-  head(10)
+  select(is_canceled, lead_time_groups, market_channel, .pred_1) %>%
+  distinct()
 
 resort_preds %>%
   roc_auc(truth = is_canceled, .pred_1)
