@@ -1,7 +1,7 @@
 ---
 title: "Exploring resort hotel"
 subtitle: "Maximising profit for resort hotel"
-author: "Team name <br> Tanya Abraham, Jessica Crocker, Fiona Reji"
+author: "Team 3 <br> Tanya Abraham, Jessica Crocker, Fiona Reji"
 institute: "University of Edinburgh"
 date: "`r Sys.Date()`"
 output:
