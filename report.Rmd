@@ -1,6 +1,6 @@
 ---
-title: "Project title"
-author: "by Team-Name: User1, User2, User3, User4 & User5"
+title: "How can the Resort Hotel maximise booking revenue and reduce cancelled reservations? "
+author: "by Team 3: Tanya Abraham, Fiona Reji, Jessica Crocker"
 date: "`r Sys.Date()`"
 output: html_document
 ---
@@ -13,7 +13,9 @@ knitr::opts_chunk$set(echo = TRUE)
 ```{r load-lib, include = FALSE}
 library(tidyverse)
 # Add any other libraries here
+library(readr)
 
+library(tidymodels)
 
 
 ```
@@ -29,50 +31,213 @@ library(tidyverse)
 ```
 
 
-## Research Question
-
-Describe your research question here. Include why this question might be of interest. 
 
 
 
 
 
-## Data
+# Research Focus
 
-Briefly describe your dataset here - include a description of the key variables you will be investigating. 
-Include a citation for your data. 
-See http://libraryguides.vu.edu.au/c.php?g=386501&p=4347840 for guidance on proper citation for datasets. 
-If you got your data off the web, make sure to state the retrieval date.
+1. What seasonal patterns emerge in booking demand and average daily rate (adr) and how strongly does monthly demand determine pricing? 
 
+2. Can cancellation rate be predicted using pre-arrival variables, and how accurate would this model be? 
 
+# Data Description
+Our analysis uses a publicly available dataset on Kaggle originally from the article Hotel Booking Demand Datasets, written by Nuno Antonio and others for Data in Brief. The dataset includes 119,390 observations of 36 variables for a City Hotel and a Resort Hotel, where each booking is an observation between the 1st of July 2015 and 31st of August 2017. 
 
+# Introduction
+Managing hotel revenue is essential for hotels, where seasonal demand shifts and high cancellation rates affect earnings. This project investigates booking patterns, pricing and cancellation risks at a Portuguese resort hotel. Through data analysis, linear regression and logistic regression modelling, we evaluate season trends in Average Daily Rate (adr) and identify pre-arrival predictors of booking cancellations to provide policy recommendations. 
 
+# Filtering the Data 
 
-
-## Findings
-
-The write-up of your project and findings go here. 
-
-Think of this as the text of your presentation with some extra detail to cover what there was not time to discuss in the presentation. This might include any assumptions you made when doing your analysis, any limitations of the work you have done or any ideas you have for future work. Feel free to split this section into subsections to make it easier to read. 
-
-The length should be roughly 1,500 words. 
-If you want to use a word count addin, you can install this by copying and pasting the following into RStudio:
-
-`devtools::install_github("benmarwick/wordcountaddin", type = "source", dependencies = TRUE)`
-
-You will then need to restart RStudio. Once you have done that, select the text you want to count the words of, go to Addins, and select the `Word count` addin.
-This addin counts words using two different algorithms, but the results should be similar and as long as you're in the ballpark of 1,500 words, you're good! 
-The addin will ignore code chunks and only count the words in prose. If you don't want to use the addin you can always copy and paste the text into Microsoft Word to do a Word Count!
-
-You can also load your data here and present any analysis results / plots.
-Make sure to hide your code with  `echo = FALSE` unless the point you are trying to make is about the code itself, in which case you should show your code.
+As we were only focused on Resort Hotel, we filtered City hotel out and only selected core variables relevant to our analysis. We further removed missing values prior to modelling. 
 
 
 
 
 
-## References
 
-List any references here. You should, at a minimum, list your data source.
+
+# Question 1: What seasonal patterns emerge in booking demand and average daily rate (adr) and how strongly does monthly demand determine pricing?
+
+For the Resort Hotel to maximise revenue, room rates must align with booking demand. To investigate how the hotel could optimise its profitability, we analysed seasonal trends in pricing and demand and fitted a linear regression model using two engineered variables: 
+
+(avr_adr_resort) - Mean monthly adr per year excluding cancellations
+
+(monthly_bookings) - Total monthly bookings per year, including cancelled bookings 
+
+# Data Exploration
+
+```{r}
+
+```
+
+Figure 1 shows a consistent seasonal pattern across years: adr peaks in August, declines throughout autumn and rises slightly in December. Furthermore, mean monthly adr increases year after year while this seasonal curve remains the same, indicating that time of year influences pricing significantly. 
+
+```{r}
+
+```
+
+Figure 2 shows that booking volume does not mirror adr. While in 2017 bookings climbed toward August alongside adr, overall booking volume peaked in October 2016 despite lower room rates. A decline in bookings in June 2016 suggests that higher prices deterred customers. However, this pattern is less evident in 2017, with only a slight decline, meaning decreasing room rates may not be a very useful recommendation.
+
+
+# Regression modelling
+
+To evaluate this relationship further, we fitted a linear regression model on 2016 data as this is the only complete year in the dataset. 
+
+# Results 
+
+```{r}
+
+```
+
+
+Mean Monthly adr = 11.8878 + 0.0517(Monthly Bookings) 
+
+1. Each additional 100 monthly bookings is associated with a €5.17 increase in mean adr, indicating a weak positive relationship. 
+2. Because p = 0.1672, we fail to reject the null hypothesis: the linear relationship between monthly demand and adr is not statistically significant. 
+3. The model has an R² value of 0.0779, meaning that monthly booking demand accounts for only 7.79% of the variation in adr. Thus, other factors like seasonality or market segment may drive pricing. 
+
+
+# Recommendations
+
+The Hotel should gradually raise prices during high-demand, lower-adr months like October. 
+It should maintain higher rates during peak months like April-May. 
+It should offer targeted promotions during off-peak months like January and November. 
+
+# Limitations
+
+Restricting the regression to 2016 limits the model. Future modelling should include multi-year data and other predictors to achieve a higher R² value and lower p-values. 
+
+# Question 2: Can cancellation rate be predicted using pre-arrival variables, and how accurate would this model be?  
+
+Booking cancellations pose a significant loss of revenue for hotels, especially when expensive rooms are cancelled too late to be resold. To identify which pre-arrival variables lead to cancellations, we engineered two categorical variables alongside the continuous Average Daily Rate (adr, measured in Euros): 
+
+Lead Time Groups (lead_time_groups)
+
+Booking lead time – the number of days between a booking being made and a guest checking in – was grouped into four categories: 
+
+Last Minute (≤ 14 days): Reservations made two weeks or less before arrival 
+Short Term (15-90 days): Bookings made between two weeks and three months in advance 
+Medium Term (91-200 days): Bookings made between three months and six-and-a-half months in advance 
+Advance Term (>200 days): Bookings made more than six-and-a-half months before arrival 
+
+Market Channel (market_channel)
+
+Market channels were consolidated into four categories: 
+
+Direct: Bookings made directly through the hotel’s website or phone line
+External: Bookings made through online or traditional travel agents or tour operators
+Corporate: Bookings made by corporates 
+Other: Undefined and miscellaneous market segments 
+
+# Data Exploration 
+
+A stacked bar chart was used to illustrate the distribution of confirmed and cancelled bookings across four market segments, highlighting each segment’s overall cancellation rate. 
+
+The External market has the highest bookings with 25,201 bookings. It also generates the largest absolute number of cancellations (7386), translating to a 29.3% cancellation rate. 
+The Other segment experiences the highest cancellation rate at 41.5%. 
+Direct bookings and Corporate bookings show substantially lower cancellation rates. 
+
+Next, we aggregated all combinations of market channel and lead time groups into a summary table to assess total bookings, total cancellations, cancellation rate and mean adr. 
+
+
+
+Across three market channels, Last Minute bookings have the lowest cancellation rates. Cancellation rates increase as lead time increases, with Other-Medium Term (50.66%) and External-Advance Term (43.53%) having the highest cancellation rates. External channels have high cancellation rates along with substantial adrs, implying that these bookings pose significant revenue risk for the hotel. 
+
+Note: Cancellation rates for Corporate-Advance Term (n = 15, 0% cancellation rate) and Corporate-Medium Term (n = 32, 15.63% cancellation rate) rely on very small sample sizes. 
+
+We represented this information visually using a heatmap. 
+
+
+
+
+
+
+
+# Predictive Modelling 
+
+We then constructed a logistic regression model to predict the binary outcome of cancellation rate (Canceled vs Not Canceled) using lead time, market channel and adr. Unlike the summary table, a multivariate logistic regression allows us to separate the individual effect of lead time, market channel and adr by showing how each variable affects cancellation rate when the other two factors are held constant. 
+
+Last Minute and Direct are the baseline categories while adr is the continuous numeric predictor. Because is_canceled is factored with “1” or Canceled as first level, negative coefficient estimates indicate lower log-odds of fulfilment or a higher predicted probability of cancellation. 
+
+# Results 
+
+
+
+```{r}
+
+```
+
+Figure: Model estimates predicting log-odds of booking fulfilment; negative estimates indicate higher cancellation risk 
+
+```{r}
+
+```
+
+Figure: AUC value of the logistic regression model 
+
+```{r}
+
+```
+
+
+Figure: logistic regression model curve 
+
+# Findings and Interpretation 
+
+```{r}
+
+```
+
+Figure: Table showing what the model predicts for each combination of market channel and lead time when adr is constant at €100.
+
+```{r}
+
+```
+
+Figure: Table showing how cancellation rates change when adr increases. 
+
+All predictors have a highly statistically significant negative estimate as they show a p value of less than 0.001, meaning higher room rates, longer lead times and non-direct market channels all increase the likelihood of cancellation relative to Last-Minute-Direct bookings. 
+
+
+The AUC value for the model is 0.705, meaning that the model correctly identifies a canceled booking as a higher risk than a kept booking 70.5% of the time. Therefore the ROC curve demonstrates moderate predictive power.
+
+Last Minute-Direct bookings are predicted to have a 5.4% probability of cancellation, continuing the trend. This makes sense as last-minute bookers have less time to change their plans, and those who book directly are likely loyal customers. 
+
+
+Booking lead time shows the largest negative estimates, thus being the strongest predictor of cancellation risk. Holding adr constant at €100, predicted cancellation probability for Direct bookings rises from 5.4% (Last Minute) to 17.6% (Short Term), 21.2% (Medium Term), and 24.6% (Advance Term). Similarly for External bookings, the predicted cancellation probability rises from 10.4% (Last Minute) to 30.3% (Short Term), 35.5% (Medium Term) and 39.9% (Advance Term). 
+
+
+Relative to Direct bookings, all non-direct channels carry significantly higher cancellation risk. Holding adr constant, switching from Direct to External more than doubles the odds of cancellation, going from 21.2% to 35.5% in the Medium Term and from 24.6% to 39.9% in Advance Term. Other channel bookings similarly reach 48.5% (Medium Term) and 53.3% (Advance Term) while Corporate bookings reach 36.3% and 40.9% across the same windows. 
+
+
+Holding lead time and market channel constant, every €100 increase in adr raises the odds of cancellation by 55.7%. For an Advance Term-External Booking, raising the rate from €100 to €200 pushes predicted cancellation probability from 39.9% to 50.9%, showing that the hotel’s highest-revenue bookings also face the greatest cancellation risk. 
+
+
+# Recommendation 
+
+Considering that long lead time and high-adr bookings from non-direct channels pose the greatest financial risk, the Resort Hotel should enforce non-refundable deposit on Medium and Advance Term bookings originating from External and Other channels, especially during peak seasons when the adr is high. 
+
+# Limitations
+
+The groupings for lead time are arbitrary. 
+The model assumes that an increase in adr affects all guests the same way when in reality a Corporate guest probably views an increase in adr differently from a regular leisure traveller. 
+The model could be strengthened by using the previous_cancellations variable as this indicates guests’ previous behaviour along with other variables like total_of_special_requests that might indicate how committed the guest is to their visit. 
+
+
+
+# Conclusion
+
+Our first analysis showed that while adr peaks in August, monthly booking volume explains very little price variation, leaving room to raise prices during high-demand months like October. Meanwhile, our logistic regression model shows that longer lead times, non-direct channels and higher room rates significantly increase  cancellation risk. By incrementally increasing rates in peak-demand months and requiring non-refundable deposits on high-adr, advance bookings from external channels, the hotel can protect its revenue. 
+
+
+
+
+# References
+
+Hotel booking. Mojtaba (2021). 
+https://www.kaggle.com/datasets/mojtaba142/hotel-booking 
+
 
 
