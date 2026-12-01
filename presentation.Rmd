@@ -142,6 +142,12 @@ cancellations_by_segment_resort %>%
 ---
 summary table etc. (slide 5 on canva)
 
+
+
+
+
+
+
 ---
 
 #Data visualisation
@@ -273,6 +279,45 @@ ggplot(penguins, aes(x = bill_length_mm, y = species, color = species)) +
 If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
 
 ```{r iris-table, echo = FALSE}
+library(knitr)
+
+# Identifying sectors for non-refundable deposits 
+
+# Sorting Resort Hotel bookings 
+
+resort_hb_q3 <- hotel_booking %>%
+  filter(hotel == "Resort Hotel") %>%
+  mutate(
+  lead_time_groups = case_when(
+    lead_time <= 14 ~ "Last Minute",
+    lead_time <= 90 ~ "Short Term",
+    lead_time <= 200 ~ "Medium Term",
+    TRUE ~ "Advance Term"
+  ),
+  market_channel = case_when(
+    market_segment == "Online TA" | market_segment == "Offline TA/TO" ~ "External",
+    market_segment == "Direct" ~ "Direct",
+    market_segment == "Corporate" ~ "Corporate",
+    TRUE ~ "Other"
+  )
+  )
+
+# Creating risk table 
+
+resort_risk_table <- resort_hb_q3 %>%
+  group_by(market_channel, lead_time_groups) %>%
+  summarise(
+    total_bookings = n(),
+    total_canceled = sum(is_canceled),
+    cancellation_rate = (total_canceled / total_bookings) * 100,
+    mean_adr = mean(adr)
+    
+  ) %>%
+  ungroup() 
+
+resort_risk_table_sorted <- resort_risk_table %>%
+  arrange(desc(cancellation_rate))
+
 kable(head(iris), format = "html")
 ```
 
@@ -294,23 +339,16 @@ background-image: url(img/edinburgh-castle.jpg)
 background-size: contain
 ---
 
-# Math Expressions
+# Recommendation
 
-You can write LaTeX math expressions inside a pair of dollar signs, e.g. &#36;\alpha+\beta$ renders $\alpha+\beta$. You can use the display style with double dollar signs:
+Considering that long lead time and high-ADR bookings from non-direct channels pose the greatest financial risk, the Resort Hotel should enforce non-refundable deposits or stricter cancellation penalties on Medium and Advance Term bookings originating from External and Other channels, especially during peak seasons when the ADR is high. 
 
-```
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-```
+#Limitations
 
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
+- The groupings we made for lead time are arbitrary. 
+- The model assumes that an increase in ADR affects all guests the same way when in reality a Corporate guest probably views an increase in ADR differently from a regular leisure traveller. 
+- The model could be strengthened by using the previous_cancellations variable as this indicates guests’ previous behaviour along with other variables like total_of_special_requests that might indicate how committed the guest is to their visit. 
 
-Limitations:
-
-1. The source code of a LaTeX math expression must be in one line, unless it is inside a pair of double dollar signs, in which case the starting `$$` must appear in the very beginning of a line, followed immediately by a non-space character, and the ending `$$` must be at the end of a line, led by a non-space character;
-
-1. There should not be spaces after the opening `$` or before the closing `$`.
-
-1. Math does not work on the title slide (see [#61](https://github.com/yihui/xaringan/issues/61) for a workaround).
 
 ---
 
