@@ -383,7 +383,10 @@ resort_preds %>%
   roc_curve(truth = is_canceled, .pred_1) %>%
   autoplot()
 
-# Findings summary
+```
+
+```{r}
+# Findings summary for Lead Time and Channel 
 
 pred_grid <- expand_grid(
   market_channel = c("Direct", "External", "Corporate", "Other"),
@@ -402,6 +405,26 @@ pred_table <- augment(resort_fit, pred_grid) %>%
 
 pred_table
 
+# Findings summary for ADR 
+
+adr_grid <- expand_grid(
+  market_channel = c("Direct", "External", "Other"),
+  lead_time_groups = c("Medium Term", "Advance Term"),
+  adr = c(100, 200, 300)
+)
+
+adr_table <- augment(resort_fit, new_data = adr_grid) %>%
+  mutate(
+    adr_label = paste0("€", adr),
+    cancel_prob = paste0(sprintf("%.1f", .pred_1 * 100), "%")
+  ) %>%
+  select(market_channel, lead_time_groups, adr_label, cancel_prob) %>%
+  pivot_wider(
+    names_from = adr_label,
+    values_from = cancel_prob
+  )
+
+adr_table
 ```
 
 
