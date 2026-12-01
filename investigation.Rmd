@@ -447,7 +447,7 @@ print(cancellations_by_segment_resort)
 >>>>>>> Stashed changes
 
 ```{r}
-#Graph for cancelled bookings for each distribution channel for resort hotel
+#Wrangling data for stacked bar chart
 
 cancellations_by_segment_resort %>%
   mutate(not_cancelled = total_number_bookings_resort - total_cancelled_resort) %>%
@@ -457,6 +457,9 @@ cancellations_by_segment_resort %>%
     values_to = "count") %>%
   mutate(
   booking_status = recode(booking_status,"total_cancelled_resort" = "Cancelled","not_cancelled" = "Not Cancelled")) %>%
+  
+#Graph for cancelled bookings for each distribution channel for resort hotel
+  
   ggplot(aes(x = market_channel, y = count, fill = booking_status)) +
   geom_bar(position = "stack", stat = "identity") +
   geom_text(

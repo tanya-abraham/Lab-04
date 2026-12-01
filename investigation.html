@@ -810,7 +810,7 @@ print(cancellations_by_segment_resort)</code></pre>
 ## # ℹ 1 more variable: percentage_cancelled_resort &lt;dbl&gt;</code></pre>
 <p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; Updated upstream</p>
 <p>======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; Stashed changes</p>
-<pre class="r"><code>#Graph for cancelled bookings for each distribution channel for resort hotel
+<pre class="r"><code>#Wrangling data for stacked bar chart
 
 cancellations_by_segment_resort %&gt;%
   mutate(not_cancelled = total_number_bookings_resort - total_cancelled_resort) %&gt;%
@@ -820,6 +820,9 @@ cancellations_by_segment_resort %&gt;%
     values_to = &quot;count&quot;) %&gt;%
   mutate(
   booking_status = recode(booking_status,&quot;total_cancelled_resort&quot; = &quot;Cancelled&quot;,&quot;not_cancelled&quot; = &quot;Not Cancelled&quot;)) %&gt;%
+  
+#Graph for cancelled bookings for each distribution channel for resort hotel
+  
   ggplot(aes(x = market_channel, y = count, fill = booking_status)) +
   geom_bar(position = &quot;stack&quot;, stat = &quot;identity&quot;) +
   geom_text(
