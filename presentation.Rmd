@@ -1,5 +1,5 @@
 ---
-title: "Exploring resort hotel"
+title: "Hotel Booking Analysis"
 subtitle: "Maximising profit for resort hotel"
 author: "Team 3 <br> Tanya Abraham, Jessica Crocker, Fiona Reji"
 institute: "University of Edinburgh"
@@ -53,18 +53,26 @@ style_xaringan(
 
 #Our data set
 Hotel bookings in two hotels in Portugal
+including variables, lead_time_groups. market_channel, and adr
 #Our research question
-How can the hotel increase profitability?
-1. Can we identify peak seasons using booking demand and ADR?
-2. Can cancellation rate be predicted using what market segment people booked through and pre-arrival variables and how     accurate would such a model be?
+How can we use lead time, ADR and market channel to predict cancellation rate? 
 ---
 
 class: middle
 
 #Engineering two categorical variables
 Lead time
+- Last Minute (≤ 14 days): Reservations made two weeks or less before arrival 
+- Short Term (15-90 days): Bookings made roughly between two weeks and three months in advance 
+- Medium Term (91-200 days): Bookings made roughly between three months and six-and-a-half months in advance 
+- Advance Term (>200 days): Bookings made more than six-and-a-half months before arrival 
 
 Market segment
+- Direct: Bookings made directly through the hotel’s own website or phone line
+- External: Bookings made through online or traditional travel agents or tour operators
+- Corporate: Bookings made by corporates 
+- Other: Undefined and miscellaneous market segments
+
 ---
 
 #Initial data exploration
