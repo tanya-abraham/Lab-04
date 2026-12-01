@@ -431,14 +431,14 @@ adr_table
 ```{r}
 #Percentage of cancellations by distribution channel for resort hotel
 
-cancellations_by_channel_resort <- hotel_booking_resort %>%
-  group_by(distribution_channel) %>%
+cancellations_by_segment_resort <- resort_hb_q3 %>%
+  group_by(market_channel) %>%
   summarise(
     total_number_bookings_resort = n(),
     total_cancelled_resort = sum(is_canceled == 1),
     percentage_cancelled_resort = mean(is_canceled) * 100
   )
-print(cancellations_by_channel_resort)
+print(cancellations_by_segment_resort)
 ```
 
 <<<<<<< Updated upstream
@@ -450,17 +450,16 @@ print(cancellations_by_channel_resort)
 #Graph for cancelled bookings for each distribution channel for resort hotel
 
 
-cancellations_by_channel_resort %>%
-  filter(distribution_channel != "Undefined") %>%
-ggplot(aes(x = reorder(distribution_channel, -percentage_cancelled_resort),
+cancellations_by_segment_resort %>%
+ggplot(aes(x = market_channel,
            y = percentage_cancelled_resort,
-       fill = distribution_channel)) +
+       fill = market_channel)) +
   geom_col(show.legend = FALSE) +
   geom_text(aes(label = paste0(round(percentage_cancelled_resort, 1), "%")), vjust = -0.5) +
   labs(
-    x = "Distribution Channel",
+    x = "Market Segment",
     y = "percentage cancelled (%)",
-    title = "Percentage of bookings cancelled across each distribution channel for Resort Hotel"
+    title = "Percentage of bookings cancelled across each market segment for Resort Hotel"
   ) +
   theme_minimal ()
 ```
