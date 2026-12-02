@@ -172,9 +172,9 @@ summary table etc. (slide 5 on canva)
 
 .large[
 
-.red[**Target variable**] (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+.red[**Outcome variable**] (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
 
-.red[**Predictors**]: 
+.red[**Predictor variables**]: 
 - Lead Time (Categorical - Baseline: Last Minute)
 - Market Channel (Categorical - Baseline:Direct)
 - ADR (Continuous numeric predictor)
