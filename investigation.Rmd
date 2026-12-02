@@ -486,9 +486,11 @@ cancellations_by_segment_resort %>%
     x = "Market Segment",
     y = "Number of Bookings",
     fill = "Status",
-    title = "Total and Cancelled number of Bookings across each market segment for Resort Hotel",
+    title = "Total and Cancelled number of Bookings across each market segment for 
+    Resort Hotel",
     subtitle = "Cancellation rate above each market segment bar") +
   theme_minimal()
 
+ggsave("stackedbarchart.png", width = 10, height = 8, dpi = 300)
 ```
 
