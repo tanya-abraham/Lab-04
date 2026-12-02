@@ -121,15 +121,15 @@ readRDS("resort_risk_table.rds") %>%
 ```
 </div>
 
-
-
-
-
-
-
 ---
 
 #Data visualisation
+```{r echo=FALSE, out.width = "710px", fig.align = 'center'}
+knitr::include_graphics("heatmap.png")
+```
+
+
+
 
 ---
 #Data Modelling
