@@ -69,13 +69,14 @@ For the Resort Hotel to maximise revenue, room rates must align with booking dem
 
 # Data Exploration
 
-```{r}
-
+```{r  echo=FALSE}
+knitr::include_graphics("mean_adr.png")
 ```
 
 Figure 1 shows a consistent seasonal pattern across years: adr peaks in August, declines throughout autumn and rises slightly in December. Furthermore, mean monthly adr increases year after year while this seasonal curve remains the same, indicating that time of year influences pricing significantly. 
 
-```{r}
+```{r  echo=FALSE}
+knitr::include_graphics("booking.png")
 
 ```
 
@@ -88,8 +89,8 @@ To evaluate this relationship further, we fitted a linear regression model on 20
 
 # Results 
 
-```{r}
-
+```{r  echo=FALSE}
+knitr::include_graphics("demand_model.png")
 ```
 
 
@@ -169,7 +170,7 @@ Last Minute and Direct are the baseline categories while adr is the continuous n
 
 # Results 
 
-<div style="font-size: 0.72em;">
+
 
 ```{r echo=FALSE}
 readRDS("resort_risk_table.rds") %>%
