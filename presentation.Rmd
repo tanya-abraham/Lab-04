@@ -155,12 +155,84 @@ summary table etc. (slide 5 on canva)
 ---
 #Data Modelling
 
+Target variable (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+
+Predictors: 
+- Lead Time (Categorical - Baseline: Last Minute)
+- Market Channel (Categorical - Baseline:Direct)
+- ADR (Continuous numeric predictor)
+
+Note: Negative coefficients ($\beta < 0$) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
+
 ---
 #Results
 
----
-slide 9 on canva
+.pull-left[
 
+```{r echo=FALSE, out.width = "450px", fig.align="center"}
+knitr::include_graphics("roc_curve.png")
+```
+]
+.pull-right[
+
+
+- ROC - AUC is 70.5%, model has moderate predictive power 
+- 80/20 training split 
+- Lead time is the single greatest predictor of cancellation rate 
+
+<div style="font-size: 0.75em;">
+
+```{r echo=FALSE}
+readRDS("resort_table.rds") %>%
+  mutate(p.value = ifelse(p.value < 0.001, "<0.001", as.character(p.value))) %>%
+  knitr::kable(
+    digits = 3,
+    col.names = c("Term", "Estimate", "Std.Error", "p-value")
+  )
+```
+
+
+]
+---
+.pull-left[
+
+<div style="font-size: 0.72em;">
+
+```{r echo=FALSE}
+readRDS("pred_table.rds") %>%
+  knitr::kable(
+    format = "html",
+    col.names = c("Market Channel", "Last Minute", "Short Term", "Medium Term", "Advance Term")
+  )
+```
+
+</div>
+
+
+
+
+```{r echo=FALSE}
+readRDS("adr_table.rds") %>%
+  knitr::kable(
+    format = "html",
+    col.names = c("Market Channel", "Lead Time Groups", "€100", "€200", "€300")
+  )
+```
+
+</div>
+
+
+]
+.pull-right[
+
+Holding adr constant at €100,
+- As booking lead time increases, so does cancellation rate. 
+- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation rates.
+
+Holding lead time and market channel constant, 
+- Every €100 increase in adr leads to a 55.7% increase in cancellation rate.
+
+]
 ---
 slide 10 on canva
 

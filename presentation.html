@@ -4,7 +4,7 @@
     <title>Hotel Booking Analysis</title>
     <meta charset="utf-8" />
     <meta name="author" content="Team 3   Tanya Abraham, Jessica Crocker, Fiona Reji" />
-    <meta name="date" content="2026-12-01" />
+    <meta name="date" content="2026-12-02" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-12-01
+### 2026-12-02
 ]
 
 ---
@@ -88,12 +88,167 @@ summary table etc. (slide 5 on canva)
 ---
 #Data Modelling
 
+Target variable (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+
+Predictors: 
+- Lead Time (Categorical - Baseline: Last Minute)
+- Market Channel (Categorical - Baseline:Direct)
+- ADR (Continuous numeric predictor)
+
+Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
+
 ---
 #Results
 
----
-slide 9 on canva
+.pull-left[
 
+&lt;img src="roc_curve.png" alt="" width="450px" style="display: block; margin: auto;" /&gt;
+]
+.pull-right[
+
+
+- ROC - AUC is 70.5%, model has moderate predictive power 
+- 80/20 training split 
+- Lead time is the single greatest predictor of cancellation rate 
+
+&lt;div style="font-size: 0.75em;"&gt;
+
+
+|Term                          | Estimate| Std.Error|p-value |
+|:-----------------------------|--------:|---------:|:-------|
+|(Intercept)                   |    3.307|     0.059|&lt;0.001  |
+|adr                           |   -0.004|     0.000|&lt;0.001  |
+|lead_time_groups_Short.Term   |   -1.319|     0.044|&lt;0.001  |
+|lead_time_groups_Medium.Term  |   -1.553|     0.046|&lt;0.001  |
+|lead_time_groups_Advance.Term |   -1.744|     0.049|&lt;0.001  |
+|market_channel_Corporate      |   -0.750|     0.083|&lt;0.001  |
+|market_channel_External       |   -0.713|     0.046|&lt;0.001  |
+|market_channel_Other          |   -1.252|     0.055|&lt;0.001  |
+
+
+]
+---
+.pull-left[
+
+&lt;div style="font-size: 0.72em;"&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Market Channel &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Last Minute &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Short Term &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Medium Term &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Advance Term &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 5.4% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 17.6% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 21.2% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 24.6% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 10.4% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 30.3% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 35.5% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 39.9% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Corporate &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 10.8% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 31.1% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 36.3% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 40.9% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 16.6% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 42.7% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 48.5% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 53.3% &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;/div&gt;
+
+
+
+
+&lt;table&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Market Channel &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Lead Time Groups &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; €100 &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; €200 &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; €300 &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 21.2% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 29.6% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 39.5% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 24.6% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 33.7% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 44.2% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 35.5% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 46.1% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 57.1% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 39.9% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 50.9% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 61.7% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 48.5% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 59.5% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 69.6% &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 53.3% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 64.0% &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; 73.5% &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;/div&gt;
+
+
+]
+.pull-right[
+
+Holding adr constant at €100,
+- As booking lead time increases, so does cancellation rate. 
+- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation rates.
+
+Holding lead time and market channel constant, 
+- Every €100 increase in adr leads to a 55.7% increase in cancellation rate.
+
+]
 ---
 slide 10 on canva
 
@@ -204,7 +359,7 @@ glance(model)
 - goes here
 ]
 .pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="100%" /&gt;
 ]
 
 ---
@@ -281,16 +436,7 @@ If you want to generate a table, make sure it is in the HTML format (instead of 
 
 ---
 
-# Images
 
-&lt;div class="figure" style="text-align: center"&gt;
-&lt;img src="img/edinburgh-castle.jpg" alt="Image credit: Photo by Jörg Angeli on Unsplash." width="55%" /&gt;
-&lt;p class="caption"&gt;Image credit: Photo by Jörg Angeli on Unsplash.&lt;/p&gt;
-&lt;/div&gt;
-
-Or you can also include a full page image. See next slide.
-
----
 
 
 class: inverse, center, middle
