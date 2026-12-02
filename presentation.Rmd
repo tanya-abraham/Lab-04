@@ -106,7 +106,20 @@ knitr::include_graphics("stackedbarchart.png")
 ]
 
 ---
-summary table etc. (slide 5 on canva)
+#Summary table
+<div style = "font-size: 0.72em;">
+```{r echo=FALSE}
+readRDS("resort_risk_table.rds") %>%
+  knitr::kable(
+    digits = 2,
+    col.names = c("Market Channel", "Lead Time Groups", "Total Bookings", "Total Cancelled", "Cancellation Rate", "Mean ADR")
+  ) %>%
+  kableExtra::kable_styling() %>%
+  kableExtra::row_spec(11, bold = TRUE, background = "#f3e8ff") %>%
+  kableExtra::row_spec(13:15, bold = TRUE, background = "#f3e8ff") %>%
+  kableExtra::row_spec(1:2, bold = TRUE, background = "#fff3cd")
+```
+</div>
 
 
 

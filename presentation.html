@@ -105,7 +105,151 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 ]
 
 ---
-summary table etc. (slide 5 on canva)
+#Summary table
+&lt;div style = "font-size: 0.72em;"&gt;
+&lt;table class="table" style="margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Market Channel &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Lead Time Groups &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Total Bookings &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Total Cancelled &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Cancellation Rate &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Mean ADR &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 1824 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 924 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 50.66 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 70.55 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 3724 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 1621 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 43.53 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 97.84 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2234 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 961 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 43.02 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 63.51 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Short Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1263 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 498 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 39.43 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 66.53 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 6828 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2491 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 36.48 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 111.24 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Short Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 8958 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 2801 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 31.27 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 107.03 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 357 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 105 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 29.41 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 123.21 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Corporate &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Short Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 663 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 191 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 28.81 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 55.64 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 946 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 188 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 19.87 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 148.56 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Short Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 1816 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 341 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 18.78 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 131.33 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Other &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Last Minute &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 716 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 124 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 17.32 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 47.39 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Corporate &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Medium Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 32 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 5 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 15.62 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 56.09 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Corporate &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Last Minute &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 1599 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 155 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 9.69 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 49.46 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; External &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Last Minute &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 5691 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 473 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 8.31 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 85.44 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Direct &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; Last Minute &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 3394 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 244 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 7.19 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 89.66 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Corporate &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Advance Term &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 15 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.00 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 85.50 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
 
 
 
@@ -445,7 +589,7 @@ glance(model)
 - goes here
 ]
 .pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-6-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="100%" /&gt;
 ]
 
 ---
