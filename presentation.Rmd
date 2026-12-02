@@ -98,6 +98,7 @@ knitr::include_graphics("stackedbarchart.png")
 ```
 ]
 .pull-right[
+
 - Other and external has the highest cancellation rate
 - The external channel has the highest booking volume
 - The direct and corporate channel has much lower cancelation rates.

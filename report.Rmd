@@ -174,10 +174,11 @@ Last Minute and Direct are the baseline categories while adr is the continuous n
 
 ```{r echo=FALSE}
 readRDS("resort_risk_table.rds") %>%
-  knitr::kable(digits = 3,
-    format = "html",
+  knitr::kable(
+    digits = 2,
     col.names = c("Market Channel", "Lead Time Groups","Total Bookings", "Total Cancelled", "Cancellation Rate", "Mean ADR")
-  )
+  ) %>%
+  kableExtra::kable_styling()
 
 
 ```
