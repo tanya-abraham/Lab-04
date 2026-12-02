@@ -92,67 +92,17 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 
 #Initial data exploration
 
-```{r echo = FALSE}
-resort_hb_q3 <- hotel_booking %>%
-  filter(hotel == "Resort Hotel") %>%
-  mutate(
-  lead_time_groups = case_when(
-    lead_time <= 14 ~ "Last Minute",
-    lead_time <= 90 ~ "Short Term",
-    lead_time <= 200 ~ "Medium Term",
-    TRUE ~ "Advance Term"
-  ),
-  market_channel = case_when(
-    market_segment == "Online TA" | market_segment == "Offline TA/TO" ~ "External",
-    market_segment == "Direct" ~ "Direct",
-    market_segment == "Corporate" ~ "Corporate",
-    TRUE ~ "Other"
-  )
-  )
-
-#Percentage of cancellations by distribution channel for resort hotel
-
-cancellations_by_segment_resort <- resort_hb_q3 %>%
-  group_by(market_channel) %>%
-  summarise(
-    total_number_bookings_resort = n(),
-    total_cancelled_resort = sum(is_canceled == 1),
-    percentage_cancelled_resort = mean(is_canceled) * 100
-  )
-
-#Wrangling data for stacked bar chart
-
-cancellations_by_segment_resort %>%
-  mutate(not_cancelled = total_number_bookings_resort - total_cancelled_resort) %>%
-  pivot_longer(
-    cols = c(total_cancelled_resort, not_cancelled),
-    names_to = "booking_status",
-    values_to = "count") %>%
-  mutate(
-  booking_status = recode(booking_status,"total_cancelled_resort" = "Cancelled","not_cancelled" = "Not Cancelled")) %>%
-  
-#Graph for cancelled bookings for each distribution channel for resort hotel
-  
-  ggplot(aes(x = market_channel, y = count, fill = booking_status)) +
-  geom_bar(position = "stack", stat = "identity") +
-  geom_text(
-  data = cancellations_by_segment_resort,aes(
-    x = market_channel,
-    y = total_number_bookings_resort,
-    label = paste0(round(percentage_cancelled_resort, 1), "%")),
-  inherit.aes = FALSE,
-  vjust = -0.5) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
-  labs(
-    x = "Market Segment",
-    y = "Number of Bookings",
-    fill = "Status",
-    title = "Total and Cancelled number of Bookings across each market 
-    segment for Resort Hotel",
-    subtitle = "Cancellation rate above each market segment bar") +
-  theme_minimal()
+.pull-left[
+```{r echo=FALSE, out.width = "1000px", fig.align = 'center'}
+knitr::include_graphics("stackedbarchart.png")
 ```
+]
+.pull-right[
+- Other and external has the highest cancellation rate
+- The external channel has the highest booking volume
+- The direct and corporate channel has much lower cancelation rates.
 
+]
 
 ---
 summary table etc. (slide 5 on canva)
