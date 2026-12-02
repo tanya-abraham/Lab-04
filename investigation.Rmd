@@ -102,6 +102,7 @@ ggplot(
            element_text(angle = 45, 
                         hjust = 1)
 )
+ggsave("mean_adr.png", width = 5, height = 3, dpi = 300)
 ```
 
 
@@ -150,6 +151,7 @@ ggplot(monthly_demand_resort,
     axis.text.x = element_text(angle = 45, hjust = 1)
   )
 
+ggsave("booking.png", width = 5, height = 3, dpi = 300)
 
 ```
 
@@ -180,6 +182,8 @@ ggplot(monthly_resort,
     y = "Average ADR"
   ) +
   theme_minimal()
+
+ggsave("demand_model.png", width = 5, height = 3, dpi = 300)
 ```
 
 
@@ -289,6 +293,9 @@ resort_risk_table <- resort_hb_q3 %>%
 
 resort_risk_table_sorted <- resort_risk_table %>%
   arrange(desc(cancellation_rate))
+resort_risk_table_sorted
+
+saveRDS(resort_risk_table_sorted, "resort_risk_table.rds")
 
 ```
 
