@@ -450,6 +450,7 @@ cancellations_by_segment_resort <- resort_hb_q3 %>%
     percentage_cancelled_resort = mean(is_canceled) * 100
   )
 print(cancellations_by_segment_resort)
+view(cancellations_by_segment_resort)
 ```
 
 <<<<<<< Updated upstream
