@@ -368,6 +368,11 @@ resort_fit <- resort_wflow %>%
 
 tidy(resort_fit)
 
+resort_table <- tidy(resort_fit) %>%
+  select(term, estimate, std.error, p.value)
+
+saveRDS(resort_table, "resort_table.rds")
+
 resort_preds <- predict(resort_fit, resort_test, type = "prob") %>%
   bind_cols(resort_test)
 
@@ -382,6 +387,8 @@ resort_preds %>%
 resort_preds %>%
   roc_curve(truth = is_canceled, .pred_1) %>%
   autoplot()
+
+ggsave("roc_curve.png", width = 5, height = 5, dpi = 300)
 
 ```
 
@@ -405,6 +412,8 @@ pred_table <- augment(resort_fit, pred_grid) %>%
 
 pred_table
 
+saveRDS(pred_table, "pred_table.rds")
+
 # Findings summary for ADR 
 
 adr_grid <- expand_grid(
@@ -425,6 +434,8 @@ adr_table <- augment(resort_fit, new_data = adr_grid) %>%
   )
 
 adr_table
+
+saveRDS(adr_table, "adr_table.rds")
 ```
 
 
