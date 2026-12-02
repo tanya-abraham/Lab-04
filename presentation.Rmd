@@ -6,7 +6,7 @@ institute: "University of Edinburgh"
 date: "`r Sys.Date()`"
 output:
   xaringan::moon_reader:
-    css: xaringan-themer.css
+    css: [default, metropolis, metropolis-fonts]
     lib_dir: libs
     nature:
       ratio: "16:9"
@@ -30,7 +30,6 @@ library(tidyverse)
 library(tidymodels)
 library(palmerpenguins)
 library(knitr)
-library(xaringanthemer)
 ```
 
 ```{r setup, include=FALSE}
@@ -42,25 +41,21 @@ knitr::opts_chunk$set(fig.retina = 3, dpi = 300, fig.width = 6, fig.asp = 0.618,
 hotel_booking <- read_csv("data/hotel_booking.csv")
 ```
 
-```{r include=FALSE}
-
-#Background image
-style_xaringan(
-  title_slide_background_image = "img/confetti.jpg"
-)
-```
+<style>
+.red { color: red; }
+</style>
 
 
-#Our data set
+#Overview 
+
+##Our data set
 Hotel bookings in two hotels in Portugal
 including variables, lead_time_groups. market_channel, and adr
-#Our research question
+###Our research question
 How can we use lead time, ADR and market channel to predict cancellation rate? 
 ---
 
-class: middle
-
-#Engineering two categorical variables
+# Engineering two categorical variables
 Lead time
 - Last Minute (≤ 14 days): Reservations made two weeks or less before arrival 
 - Short Term (15-90 days): Bookings made roughly between two weeks and three months in advance 
@@ -176,9 +171,9 @@ knitr::include_graphics("roc_curve.png")
 .pull-right[
 
 
-- ROC - AUC is 70.5%, model has moderate predictive power 
-- 80/20 training split 
-- Lead time is the single greatest predictor of cancellation rate 
+- ROC - AUC is .red[70.5%], model has moderate predictive power 
+- .red[80/20] training split 
+- Lead time is the .red[single greatest] predictor of cancellation rate 
 
 <div style="font-size: 0.75em;">
 
@@ -225,12 +220,12 @@ readRDS("adr_table.rds") %>%
 ]
 .pull-right[
 
-Holding adr constant at €100,
+Holding adr constant at .red[€100],
 - As booking lead time increases, so does cancellation rate. 
 - Relative to Direct bookings, all non-direct channels carry significantly higher cancellation rates.
 
 Holding lead time and market channel constant, 
-- Every €100 increase in adr leads to a 55.7% increase in cancellation rate.
+- Every €100 increase in adr is associated with a .red[55.7%] increase in the .red[odds] of cancellation. 
 
 ]
 ---

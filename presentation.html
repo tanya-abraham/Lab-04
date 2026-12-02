@@ -6,7 +6,9 @@
     <meta name="author" content="Team 3   Tanya Abraham, Jessica Crocker, Fiona Reji" />
     <meta name="date" content="2026-12-02" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
-    <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="libs/remark-css-0.0.1/metropolis.css" rel="stylesheet" />
+    <link href="libs/remark-css-0.0.1/metropolis-fonts.css" rel="stylesheet" />
   </head>
   <body>
     <textarea id="source">
@@ -40,19 +42,21 @@ class: center, middle, inverse, title-slide
 
 
 
+&lt;style&gt;
+.red { color: red; }
+&lt;/style&gt;
 
 
+#Overview 
 
-#Our data set
+##Our data set
 Hotel bookings in two hotels in Portugal
 including variables, lead_time_groups. market_channel, and adr
-#Our research question
+###Our research question
 How can we use lead time, ADR and market channel to predict cancellation rate? 
 ---
 
-class: middle
-
-#Engineering two categorical variables
+# Engineering two categorical variables
 Lead time
 - Last Minute (≤ 14 days): Reservations made two weeks or less before arrival 
 - Short Term (15-90 days): Bookings made roughly between two weeks and three months in advance 
@@ -69,7 +73,7 @@ Market segment
 
 #Initial data exploration
 
-&lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="80%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-1-1.png" alt="" width="80%" /&gt;
 
 
 ---
@@ -107,9 +111,9 @@ Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulf
 .pull-right[
 
 
-- ROC - AUC is 70.5%, model has moderate predictive power 
-- 80/20 training split 
-- Lead time is the single greatest predictor of cancellation rate 
+- ROC - AUC is .red[70.5%], model has moderate predictive power 
+- .red[80/20] training split 
+- Lead time is the .red[single greatest] predictor of cancellation rate 
 
 &lt;div style="font-size: 0.75em;"&gt;
 
@@ -241,12 +245,12 @@ Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulf
 ]
 .pull-right[
 
-Holding adr constant at €100,
+Holding adr constant at .red[€100],
 - As booking lead time increases, so does cancellation rate. 
 - Relative to Direct bookings, all non-direct channels carry significantly higher cancellation rates.
 
 Holding lead time and market channel constant, 
-- Every €100 increase in adr leads to a 55.7% increase in cancellation rate.
+- Every €100 increase in adr is associated with a .red[55.7%] increase in the .red[odds] of cancellation. 
 
 ]
 ---
@@ -359,7 +363,7 @@ glance(model)
 - goes here
 ]
 .pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-6-1.png" alt="" width="100%" /&gt;
 ]
 
 ---
