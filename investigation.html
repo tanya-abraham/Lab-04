@@ -862,8 +862,8 @@ cancellations_by_segment_resort %&gt;%
   mutate(
   booking_status = recode(booking_status,&quot;total_cancelled_resort&quot; = &quot;Cancelled&quot;,&quot;not_cancelled&quot; = &quot;Not Cancelled&quot;)) %&gt;%
   
-#Graph for cancelled bookings for each distribution channel for resort hotel
-  
+# Graph for cancelled bookings for each distribution channel for resort hotel
+
   ggplot(aes(
     x = fct_reorder(market_channel, -count, .fun = sum),
     y = count,
