@@ -63,15 +63,16 @@ As we were only focused on Resort Hotel, we filtered City hotel out and only sel
 
 For the Resort Hotel to maximise revenue, room rates must align with booking demand. To investigate how the hotel could optimise its profitability, we analysed seasonal trends in pricing and demand and fitted a linear regression model using two engineered variables: 
 
-(avr_adr_resort) - Mean monthly adr per year excluding cancellations
+**(avr_adr_resort)** - Mean monthly adr per year excluding cancellations
 
-(monthly_bookings) - Total monthly bookings per year, including cancelled bookings 
+**(monthly_bookings)** - Total monthly bookings per year, including cancelled bookings 
 
 # Data Exploration
 
 ```{r  echo=FALSE}
 knitr::include_graphics("mean_adr.png")
 ```
+**Figure 1**
 
 Figure 1 shows a consistent seasonal pattern across years: adr peaks in August, declines throughout autumn and rises slightly in December. Furthermore, mean monthly adr increases year after year while this seasonal curve remains the same, indicating that time of year influences pricing significantly. 
 
@@ -79,6 +80,7 @@ Figure 1 shows a consistent seasonal pattern across years: adr peaks in August, 
 knitr::include_graphics("booking.png")
 
 ```
+**Figure 2**
 
 Figure 2 shows that booking volume does not mirror adr. While in 2017 bookings climbed toward August alongside adr, overall booking volume peaked in October 2016 despite lower room rates. A decline in bookings in June 2016 suggests that higher prices deterred customers. However, this pattern is less evident in 2017, with only a slight decline, meaning decreasing room rates may not be a very useful recommendation.
 
@@ -92,9 +94,8 @@ To evaluate this relationship further, we fitted a linear regression model on 20
 ```{r  echo=FALSE}
 knitr::include_graphics("demand_model.png")
 ```
+**Figure 3: Mean Monthly adr = 11.8878 + 0.0517(Monthly Bookings)** 
 
-
-Mean Monthly adr = 11.8878 + 0.0517(Monthly Bookings) 
 ```{r echo=FALSE}
 readRDS("resort_fit.rds") %>%
   knitr::kable(
@@ -102,10 +103,9 @@ readRDS("resort_fit.rds") %>%
 kableExtra::kable_styling()
 
 ```
+**Figure 4**
 
 
-
-```
 
 
 1. Each additional 100 monthly bookings is associated with a €5.17 increase in mean adr, indicating a weak positive relationship. 
@@ -152,7 +152,7 @@ A stacked bar chart was used to illustrate the distribution of confirmed and can
 ```{r echo=FALSE}
 knitr::include_graphics("stackedbarchart.png")
 ```
-
+**Figure 5**
 
 The External market has the highest bookings with 25,201 bookings. It also generates the largest absolute number of cancellations (7386), translating to a 29.3% cancellation rate. 
 The Other segment experiences the highest cancellation rate at 41.5%. 
@@ -168,7 +168,7 @@ readRDS("resort_risk_table.rds") %>%
   ) %>%
   kableExtra::kable_styling()
 ```
-
+**Figure 6**
 
 Across three market channels, Last Minute bookings have the lowest cancellation rates. Cancellation rates increase as lead time increases, with Other-Medium Term (50.66%) and External-Advance Term (43.53%) having the highest cancellation rates. External channels have high cancellation rates along with substantial adrs, implying that these bookings pose significant revenue risk for the hotel. 
 
@@ -179,7 +179,7 @@ We represented this information visually using a heatmap.
 ```{r   echo=FALSE}
 knitr::include_graphics("heatmap.png")
 ```
-
+**Figure 7**
 
 
 
@@ -209,7 +209,7 @@ readRDS("resort_table.rds") %>%
 ```
 
 
-Figure: Model estimates predicting log-odds of booking fulfilment; negative estimates indicate higher cancellation risk 
+**Figure 8: Model estimates predicting log-odds of booking fulfilment; negative estimates indicate higher cancellation risk **
 
 
 
@@ -219,7 +219,7 @@ knitr::include_graphics("roc_curve.png")
 ```
 
 
-Figure: logistic regression model curve 
+**Figure 9: logistic regression model curve** 
 
 # Findings and Interpretation 
 
@@ -230,7 +230,7 @@ readRDS("pred_table.rds") %>%
   kableExtra::kable_styling()
 ```
 
-Figure: Table showing what the model predicts for each combination of market channel and lead time when adr is constant at €100.
+**Figure 10: Table showing what the model predicts for each combination of market channel and lead time when adr is constant at €100.**
 
 ```{r echo=FALSE}
 readRDS("adr_table.rds") %>%
@@ -241,7 +241,7 @@ readRDS("adr_table.rds") %>%
 
 ```
 
-Figure: Table showing how cancellation rates change when adr increases. 
+**Figure 11: Table showing how cancellation rates change when adr increases.** 
 
 - All predictors have a highly statistically significant negative estimate as they show a p value of less than 0.001, meaning higher room rates, longer lead times and non-direct market channels all increase the likelihood of cancellation relative to Last-Minute-Direct bookings. 
 
