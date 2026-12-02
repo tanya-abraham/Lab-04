@@ -21,6 +21,7 @@ output:
 # the `xaringan` package that contains all of the code which allows you 
 # to create presentation slides in Rmarkdown
 install.packages('xaringan')
+install.packages('kableExtra')
 ```
 
 
@@ -30,6 +31,7 @@ library(tidyverse)
 library(tidymodels)
 library(palmerpenguins)
 library(knitr)
+library(kableExtra)
 ```
 
 ```{r setup, include=FALSE}
@@ -43,6 +45,7 @@ hotel_booking <- read_csv("data/hotel_booking.csv")
 
 <style>
 .red { color: red; }
+.large { font-size: 130%; }
 </style>
 
 
@@ -56,17 +59,22 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 ---
 
 # Engineering two categorical variables
-Lead time
+
+.large[
+
+.red[**Lead time**]
 - Last Minute (≤ 14 days): Reservations made two weeks or less before arrival 
 - Short Term (15-90 days): Bookings made roughly between two weeks and three months in advance 
 - Medium Term (91-200 days): Bookings made roughly between three months and six-and-a-half months in advance 
 - Advance Term (>200 days): Bookings made more than six-and-a-half months before arrival 
 
-Market segment
+.red[**Market channels**]
 - Direct: Bookings made directly through the hotel’s own website or phone line
 - External: Bookings made through online or traditional travel agents or tour operators
 - Corporate: Bookings made by corporates 
 - Other: Undefined and miscellaneous market segments
+
+]
 
 ---
 
@@ -150,14 +158,18 @@ summary table etc. (slide 5 on canva)
 ---
 #Data Modelling
 
-Target variable (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+.large[
 
-Predictors: 
+.red[**Target variable**] (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+
+.red[**Predictors**]: 
 - Lead Time (Categorical - Baseline: Last Minute)
 - Market Channel (Categorical - Baseline:Direct)
 - ADR (Continuous numeric predictor)
 
-Note: Negative coefficients ($\beta < 0$) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
+.red[**Note**]: Negative coefficients ($\beta < 0$) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
+
+]
 
 ---
 #Results
@@ -170,10 +182,9 @@ knitr::include_graphics("roc_curve.png")
 ]
 .pull-right[
 
-
-- ROC - AUC is .red[70.5%], model has moderate predictive power 
-- .red[80/20] training split 
-- Lead time is the .red[single greatest] predictor of cancellation rate 
+- .red[**80/20**] training split 
+- ROC - AUC is .red[**70.5%**], model has moderate predictive power 
+- Lead time is the .red[**single greatest**] pre-arrival predictor of cancellation rate 
 
 <div style="font-size: 0.75em;">
 
@@ -182,17 +193,23 @@ readRDS("resort_table.rds") %>%
   mutate(p.value = ifelse(p.value < 0.001, "<0.001", as.character(p.value))) %>%
   knitr::kable(
     digits = 3,
-    col.names = c("Term", "Estimate", "Std.Error", "p-value")
+    col.names = c("Term", "Estimate", "Std.Error", "p-value")) %>%
+  kableExtra::row_spec(2, bold = TRUE, background = "#f3e8ff") %>%
+  kableExtra::row_spec(3:5, bold = TRUE, background = "#fff3cd"
   )
 ```
 
 
 ]
 ---
+
+# Predicted Cancellation Probabilities 
+
 .pull-left[
 
 <div style="font-size: 0.72em;">
 
+<br>Varying cancellation rates holding ADR constant<br>
 ```{r echo=FALSE}
 readRDS("pred_table.rds") %>%
   knitr::kable(
@@ -201,31 +218,30 @@ readRDS("pred_table.rds") %>%
   )
 ```
 
-</div>
-
-
-
+<br>Varying cancellation rates depending on ADR<br>
 
 ```{r echo=FALSE}
 readRDS("adr_table.rds") %>%
   knitr::kable(
     format = "html",
-    col.names = c("Market Channel", "Lead Time Groups", "€100", "€200", "€300")
+    col.names = c("Market Channel", "Lead Time Groups","€100", "€200", "€300")
   )
+
 ```
-
 </div>
-
-
 ]
+
 .pull-right[
 
-Holding adr constant at .red[€100],
-- As booking lead time increases, so does cancellation rate. 
-- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation rates.
+
+
+Holding adr constant at .red[**€100**],
+- Cancellation rate rises with increase in lead time. 
+- Relative to Direct bookings, all non-direct channels carry higher cancellation rates.
 
 Holding lead time and market channel constant, 
-- Every €100 increase in adr is associated with a .red[55.7%] increase in the .red[odds] of cancellation. 
+- Every €100 increase in adr is associated with a .red[**55.7%**] increase in the .red[**odds**] of cancellation. 
+
 
 ]
 ---
@@ -235,7 +251,7 @@ slide 10 on canva
 slide 11 on canva
 
 ---
-#Reccomendation
+#Recommendations 
 
 #Limitations
 

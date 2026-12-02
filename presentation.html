@@ -9,6 +9,8 @@
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/remark-css-0.0.1/metropolis.css" rel="stylesheet" />
     <link href="libs/remark-css-0.0.1/metropolis-fonts.css" rel="stylesheet" />
+    <script src="libs/kePrint-0.0.1/kePrint.js"></script>
+    <link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
   </head>
   <body>
     <textarea id="source">
@@ -44,6 +46,7 @@ class: center, middle, inverse, title-slide
 
 &lt;style&gt;
 .red { color: red; }
+.large { font-size: 130%; }
 &lt;/style&gt;
 
 
@@ -57,17 +60,22 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 ---
 
 # Engineering two categorical variables
-Lead time
+
+.large[
+
+.red[**Lead time**]
 - Last Minute (≤ 14 days): Reservations made two weeks or less before arrival 
 - Short Term (15-90 days): Bookings made roughly between two weeks and three months in advance 
 - Medium Term (91-200 days): Bookings made roughly between three months and six-and-a-half months in advance 
 - Advance Term (&gt;200 days): Bookings made more than six-and-a-half months before arrival 
 
-Market segment
+.red[**Market channels**]
 - Direct: Bookings made directly through the hotel’s own website or phone line
 - External: Bookings made through online or traditional travel agents or tour operators
 - Corporate: Bookings made by corporates 
 - Other: Undefined and miscellaneous market segments
+
+]
 
 ---
 
@@ -92,14 +100,18 @@ summary table etc. (slide 5 on canva)
 ---
 #Data Modelling
 
-Target variable (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+.large[
 
-Predictors: 
+.red[**Target variable**] (is_canceled): Binary outcome (1 = Canceled [First], 0 = Kept [Second])
+
+.red[**Predictors**]: 
 - Lead Time (Categorical - Baseline: Last Minute)
 - Market Channel (Categorical - Baseline:Direct)
 - ADR (Continuous numeric predictor)
 
-Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
+.red[**Note**]: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
+
+]
 
 ---
 #Results
@@ -110,32 +122,84 @@ Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulf
 ]
 .pull-right[
 
-
-- ROC - AUC is .red[70.5%], model has moderate predictive power 
-- .red[80/20] training split 
-- Lead time is the .red[single greatest] predictor of cancellation rate 
+- .red[**80/20**] training split 
+- ROC - AUC is .red[**70.5%**], model has moderate predictive power 
+- Lead time is the .red[**single greatest**] pre-arrival predictor of cancellation rate 
 
 &lt;div style="font-size: 0.75em;"&gt;
 
-
-|Term                          | Estimate| Std.Error|p-value |
-|:-----------------------------|--------:|---------:|:-------|
-|(Intercept)                   |    3.307|     0.059|&lt;0.001  |
-|adr                           |   -0.004|     0.000|&lt;0.001  |
-|lead_time_groups_Short.Term   |   -1.319|     0.044|&lt;0.001  |
-|lead_time_groups_Medium.Term  |   -1.553|     0.046|&lt;0.001  |
-|lead_time_groups_Advance.Term |   -1.744|     0.049|&lt;0.001  |
-|market_channel_Corporate      |   -0.750|     0.083|&lt;0.001  |
-|market_channel_External       |   -0.713|     0.046|&lt;0.001  |
-|market_channel_Other          |   -1.252|     0.055|&lt;0.001  |
+&lt;table&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Term &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Estimate &lt;/th&gt;
+   &lt;th style="text-align:right;"&gt; Std.Error &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; p-value &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; (Intercept) &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 3.307 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.059 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; adr &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; -0.004 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; 0.000 &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(243, 232, 255, 1) !important;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; lead_time_groups_Short.Term &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; -1.319 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 0.044 &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; lead_time_groups_Medium.Term &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; -1.553 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 0.046 &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; lead_time_groups_Advance.Term &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; -1.744 &lt;/td&gt;
+   &lt;td style="text-align:right;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; 0.049 &lt;/td&gt;
+   &lt;td style="text-align:left;font-weight: bold;background-color: rgba(255, 243, 205, 1) !important;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; market_channel_Corporate &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.750 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.083 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; market_channel_External &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -0.713 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.046 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; market_channel_Other &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; -1.252 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; 0.055 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; &amp;lt;0.001 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 
 
 ]
 ---
+
+# Predicted Cancellation Probabilities 
+
 .pull-left[
 
 &lt;div style="font-size: 0.72em;"&gt;
 
+&lt;br&gt;Varying cancellation rates holding ADR constant&lt;br&gt;
 &lt;table&gt;
  &lt;thead&gt;
   &lt;tr&gt;
@@ -178,10 +242,7 @@ Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulf
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-&lt;/div&gt;
-
-
-
+&lt;br&gt;Varying cancellation rates depending on ADR&lt;br&gt;
 
 &lt;table&gt;
  &lt;thead&gt;
@@ -238,19 +299,20 @@ Note: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulf
   &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-
 &lt;/div&gt;
-
-
 ]
+
 .pull-right[
 
-Holding adr constant at .red[€100],
-- As booking lead time increases, so does cancellation rate. 
-- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation rates.
+
+
+Holding adr constant at .red[**€100**],
+- Cancellation rate rises with increase in lead time. 
+- Relative to Direct bookings, all non-direct channels carry higher cancellation rates.
 
 Holding lead time and market channel constant, 
-- Every €100 increase in adr is associated with a .red[55.7%] increase in the .red[odds] of cancellation. 
+- Every €100 increase in adr is associated with a .red[**55.7%**] increase in the .red[**odds**] of cancellation. 
+
 
 ]
 ---
@@ -260,7 +322,7 @@ slide 10 on canva
 slide 11 on canva
 
 ---
-#Reccomendation
+#Recommendations 
 
 #Limitations
 
