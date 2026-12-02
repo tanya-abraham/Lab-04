@@ -325,10 +325,11 @@ ggplot(resort_risk_table, aes( x = lead_time_groups, y = market_channel, fill = 
 color = "white",
 size = 4
   ) +
+  scale_fill_viridis_c(option = "viridis", direction = -1)
   labs(
     title = "Risk Analysis for Resort Hotel",
     subtitle = "Tile colour shows cancellation rate (%); labels show mean ADR",
-    y = "Market Channels",
+    y = "Market Segments",
     x = "Booking Time",
     fill = "Cancellation Rate (%)"
   ) +
@@ -486,27 +487,37 @@ cancellations_by_segment_resort %>%
   mutate(
   booking_status = recode(booking_status,"total_cancelled_resort" = "Cancelled","not_cancelled" = "Not Cancelled")) %>%
   
-#Graph for cancelled bookings for each distribution channel for resort hotel
-  
-  ggplot(aes(x = market_channel, y = count, fill = booking_status)) +
+# Graph for cancelled bookings for each distribution channel for resort hotel
+
+  ggplot(aes(
+    x = fct_reorder(market_channel, -count, .fun = sum),
+    y = count,
+    fill = booking_status
+  )) +
   geom_bar(position = "stack", stat = "identity") +
   geom_text(
-  data = cancellations_by_segment_resort,aes(
-    x = market_channel,
-    y = total_number_bookings_resort,
-    label = paste0(round(percentage_cancelled_resort, 1), "%")),
-  inherit.aes = FALSE,
-  vjust = -0.5) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    data = cancellations_by_segment_resort,
+    aes(
+      x = fct_reorder(market_channel, -total_number_bookings_resort),
+      y = total_number_bookings_resort,
+      label = paste0(round(percentage_cancelled_resort, 1), "%")
+    ),
+    inherit.aes = FALSE,
+    vjust = -0.5,
+    size = 4
+  ) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.1)),
+    labels = scales::comma
+  ) +
   labs(
     x = "Market Segment",
     y = "Number of Bookings",
     fill = "Status",
-    title = "Total and Cancelled number of Bookings across each market segment for 
-    Resort Hotel",
-    subtitle = "Cancellation rate above each market segment bar") +
-  theme_minimal()
-
+    title = "Bookings and Cancellation Rate by Market Segment (Resort Hotel)",
+    subtitle = "Cancellation rate above each market segment bar"
+  ) +
+  theme_minimal(base_size = 12)
 ggsave("stackedbarchart.png", width = 10, height = 8, dpi = 300)
 ```
 

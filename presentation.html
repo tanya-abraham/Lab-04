@@ -3,7 +3,7 @@
   <head>
     <title>Hotel Booking Analysis</title>
     <meta charset="utf-8" />
-    <meta name="author" content="Team 3   Tanya Abraham, Jessica Crocker, Fiona Reji" />
+    <meta name="author" content="Group 3   Tanya Abraham, Jessica Crocker, Fiona Reji" />
     <meta name="date" content="2026-12-02" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
@@ -20,10 +20,10 @@ class: center, middle, inverse, title-slide
 # Hotel Booking Analysis
 ]
 .subtitle[
-## Maximising profit for resort hotel
+## Maximising Revenue for Resort Hotel
 ]
 .author[
-### Team 3 <br> Tanya Abraham, Jessica Crocker, Fiona Reji
+### Group 3 <br> Tanya Abraham, Jessica Crocker, Fiona Reji
 ]
 .institute[
 ### University of Edinburgh
@@ -64,14 +64,21 @@ class: center, middle, inverse, title-slide
 
 # Overview 
 
-## Our data set
-Hotel bookings in two hotels in Portugal
-including variables, lead_time_groups. market_channel, and adr
-### Our research question
-How can we use lead time, ADR and market channel to predict cancellation rate? 
+## Our Data Set - 'Hotel Booking Demand Datasets'
+
+- .red[**Source:**] Kaggle / Antonio et al., covering two hotels in Portugal (July 2015 - August 2017)
+- 119,390 total bookings across 36 variables, filtered to .red[**40,060 Resort Hotel bookings**]
+- .red[**Main variables used:**] Average Daily Rate (`adr`), cancellation status (`is_canceled`), `lead time` and `market segment` 
+
+### Research Question
+
+How can the Resort Hotel maximize booking revenue by reducing cancellations?
+
+- Can cancellation rate be predicted using pre-arrival variables, and how accurate would this model be?
+
 ---
 
-# Engineering two categorical variables
+# Engineering two Categorical Variables
 
 .large[
 
@@ -81,7 +88,7 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 - Medium Term (91-200 days): Bookings made roughly between three months and six-and-a-half months in advance 
 - Advance Term (&gt;200 days): Bookings made more than six-and-a-half months before arrival 
 
-.red[**Market channels**]
+.red[**Market Segments**]
 - Direct: Bookings made directly through the hotel’s own website or phone line
 - External: Bookings made through online or traditional travel agents or tour operators
 - Corporate: Bookings made by corporates 
@@ -91,19 +98,19 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 
 ---
 
-#Initial data exploration
+#Initial Data Exploration
 
 
 &lt;img src="stackedbarchart.png" alt="" width="710px" style="display: block; margin: auto;" /&gt;
 
 
 ---
-#Summary table
+#Summary Table
 &lt;div style = "font-size: 0.72em;"&gt;
 &lt;table class="table" style="margin-left: auto; margin-right: auto;"&gt;
  &lt;thead&gt;
   &lt;tr&gt;
-   &lt;th style="text-align:left;"&gt; Market Channel &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Market Segment &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Lead Time Groups &lt;/th&gt;
    &lt;th style="text-align:right;"&gt; Total Bookings &lt;/th&gt;
    &lt;th style="text-align:right;"&gt; Total Cancelled &lt;/th&gt;
@@ -246,7 +253,7 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 
 ---
 
-#Data visualisation
+#Data Visualisation - Heatmap
 &lt;img src="heatmap.png" alt="" width="710px" style="display: block; margin: auto;" /&gt;
 
 
@@ -261,7 +268,7 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 
 .red[**Predictor variables**]: 
 - Lead Time (Categorical - Baseline: Last Minute)
-- Market Channel (Categorical - Baseline:Direct)
+- Market Segment (Categorical - Baseline:Direct)
 - ADR (Continuous numeric predictor)
 
 .red[**Note**]: Negative coefficients (`\(\beta &lt; 0\)`) indicate lower log-odds of fulfillment / higher predicted probability of cancellation. 
@@ -358,7 +365,7 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 &lt;table&gt;
  &lt;thead&gt;
   &lt;tr&gt;
-   &lt;th style="text-align:left;"&gt; Market Channel &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Market Segment &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Last Minute &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Short Term &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Medium Term &lt;/th&gt;
@@ -402,7 +409,7 @@ How can we use lead time, ADR and market channel to predict cancellation rate?
 &lt;table&gt;
  &lt;thead&gt;
   &lt;tr&gt;
-   &lt;th style="text-align:left;"&gt; Market Channel &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Market Segment &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Lead Time Groups &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; €100 &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; €200 &lt;/th&gt;
@@ -465,229 +472,41 @@ Holding adr constant at .red[**€100**],
 - Cancellation rate rises with increase in lead time. 
 - Relative to Direct bookings, all non-direct channels carry higher cancellation rates.
 
-Holding lead time and market channel constant, 
+Holding lead time and Market Segment constant, 
 - Every €100 increase in adr is associated with a .red[**55.7%**] increase in the .red[**odds**] of cancellation. 
 
 
 ]
 ---
-slide 10 on canva
-
----
-slide 11 on canva
-
----
-#Recommendations 
-
-#Limitations
-
----
-# Hello World
-
-- Click the `Knit` button to compile your presentation
-
-- Make sure to commit and push all resulting files to your GitHub repo
-
----
-
-class: inverse, middle, center
-
-Identifying high cancellation risk groups
-
----
-
-# xaringan
-
-- The presentation is created using the `xaringan` package
-
-- Use `---` to separate slides and `--` for incremental builds
-
---
-
-- Like this
-
----
-
-class: inverse, middle, center
-
-Cancellation rates across different distribution channels
-
----
-
-# Layouts
-
-You can use plain text
-
-- or bullet points
-
-.pull-left[
-or text in two columns `\(^*\)`
-]
-.pull-right[
-- like
-- this
-]
-
-.footnote[
-[*] And add footnotes
-]
-
----
-
-# Code
-
-
-``` r
-# a boring regression
-model &lt;- lm(dist ~ speed, data = cars)
-tidy(model)
-```
-
-```
-## # A tibble: 2 × 5
-##   term        estimate std.error statistic  p.value
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-## 1 (Intercept)   -17.6      6.76      -2.60 1.23e- 2
-## 2 speed           3.93     0.416      9.46 1.49e-12
-```
-
-``` r
-glance(model)
-```
-
-```
-## # A tibble: 1 × 12
-##   r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC
-##       &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-## 1     0.651         0.644  15.4      89.6 1.49e-12     1  -207.  419.  425.
-## # ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;
-```
-
----
-
-# Plots
-
-
-
-&lt;img src="presentation_files/figure-html/plot-iris-1.png" alt="" width="80%" /&gt;
-
----
-
-## Plot and text
-
-.pull-left[
-- Some text
-- goes here
-]
-.pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-8-1.png" alt="" width="100%" /&gt;
-]
-
----
-
-# Tables
-
-If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
-
-
-```
-## `summarise()` has regrouped the output.
-## ℹ Summaries were computed grouped by market_channel and lead_time_groups.
-## ℹ Output is grouped by market_channel.
-## ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-## ℹ Use `summarise(.by = c(market_channel, lead_time_groups))` for per-operation
-##   grouping (`?dplyr::dplyr_by`) instead.
-```
-
-&lt;table&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Width &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Width &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Species &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.2 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.3 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.4 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
----
-
-
-
-
-class: inverse, center, middle
-background-image: url(img/edinburgh-castle.jpg)
-background-size: contain
----
 
 # Recommendation
 
-Considering that long lead time and high-ADR bookings from non-direct channels pose the greatest financial risk, the Resort Hotel should enforce non-refundable deposits or stricter cancellation penalties on Medium and Advance Term bookings originating from External and Other channels, especially during peak seasons when the ADR is high. 
+.large[
 
-#Limitations
+Considering that long lead time and high-ADR bookings from non-direct channels pose the greatest financial risk, the Resort Hotel should enforce .red[**non-refundable deposits or stricter cancellation penalties**] on Medium and Advance Term bookings originating from External and Other channels, especially when the ADR is high. 
 
-- The groupings we made for lead time are arbitrary. 
-- The model assumes that an increase in ADR affects all guests the same way when in reality a Corporate guest probably views an increase in ADR differently from a regular leisure traveller. 
-- The model could be strengthened by using the previous_cancellations variable as this indicates guests’ previous behaviour along with other variables like total_of_special_requests that might indicate how committed the guest is to their visit. 
-
+]
 
 ---
 
-# Feeling adventurous?
+# Limitations
 
-- Want to find out more about `xaringan`? See https://slides.yihui.name/xaringan/#1.
+.large[
 
-- You are welcome to use the default styling of the slides. In fact, that's what I expect majority of you will do. You will differentiate yourself with the content of your presentation.
+- Data is .red[**observational**]; model cannot predict how many guests would be deterred from booking because of strict non-refundable deposits.
+- Lead time and Market Segment groupings are .red[**arbitrary**]. 
+- Model assumes that an increase in ADR affects all guests the .red[**same way**] when in reality a Corporate guest probably views an increase in ADR differently from a regular leisure traveller. 
+- The model could be .red[**strengthened**] by using the previous_cancellations variable as this indicates guests’ previous behaviour along with other variables like total_of_special_requests that might indicate how committed the guest is to their visit.
 
-- But some of you might want to play around with slide styling. The 
-`xaringanthemer` provides some solutions for this that: https://pkg.garrickadenbuie.com/xaringanthemer.
+]
 
-- And if you want more bells and whistles, there is also `xaringanExtra`: https://pkg.garrickadenbuie.com/xaringanExtra.
+---
+
+
+
+
+
+
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
