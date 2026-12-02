@@ -16,7 +16,8 @@ library(tidyverse)
 library(readr)
 
 library(tidymodels)
-
+library(knitr)
+library(kableExtra)
 
 ```
 
@@ -135,6 +136,11 @@ Other: Undefined and miscellaneous market segments
 
 A stacked bar chart was used to illustrate the distribution of confirmed and cancelled bookings across four market segments, highlighting each segment’s overall cancellation rate. 
 
+```{r echo=FALSE}
+knitr::include_graphics("stackedbarchart.png")
+```
+
+
 The External market has the highest bookings with 25,201 bookings. It also generates the largest absolute number of cancellations (7386), translating to a 29.3% cancellation rate. 
 The Other segment experiences the highest cancellation rate at 41.5%. 
 Direct bookings and Corporate bookings show substantially lower cancellation rates. 
@@ -163,11 +169,18 @@ Last Minute and Direct are the baseline categories while adr is the continuous n
 
 # Results 
 
+<div style="font-size: 0.72em;">
 
+```{r echo=FALSE}
+readRDS("resort_risk_table.rds") %>%
+  knitr::kable(digits = 3,
+    format = "html",
+    col.names = c("Market Channel", "Lead Time Groups","Total Bookings", "Total Cancelled", "Cancellation Rate", "Mean ADR")
+  )
 
-```{r}
 
 ```
+
 
 Figure: Model estimates predicting log-odds of booking fulfilment; negative estimates indicate higher cancellation risk 
 
@@ -177,8 +190,8 @@ Figure: Model estimates predicting log-odds of booking fulfilment; negative esti
 
 Figure: AUC value of the logistic regression model 
 
-```{r}
-
+```{r echo=FALSE}
+knitr::include_graphics("roc_curve.png")
 ```
 
 
