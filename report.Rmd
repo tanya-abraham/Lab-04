@@ -95,6 +95,18 @@ knitr::include_graphics("demand_model.png")
 
 
 Mean Monthly adr = 11.8878 + 0.0517(Monthly Bookings) 
+```{r echo=FALSE}
+readRDS("resort_fit.rds") %>%
+  knitr::kable(
+  ) %>%
+kableExtra::kable_styling()
+
+```
+
+
+
+```
+
 
 1. Each additional 100 monthly bookings is associated with a €5.17 increase in mean adr, indicating a weak positive relationship. 
 2. Because p = 0.1672, we fail to reject the null hypothesis: the linear relationship between monthly demand and adr is not statistically significant. 
@@ -148,6 +160,14 @@ Direct bookings and Corporate bookings show substantially lower cancellation rat
 
 Next, we aggregated all combinations of market channel and lead time groups into a summary table to assess total bookings, total cancellations, cancellation rate and mean adr. 
 
+```{r   echo=FALSE}
+readRDS("resort_risk_table.rds") %>%
+  knitr::kable(
+    digits = 2,
+    col.names = c("Market Channel", "Lead Time Groups","Total Bookings", "Total Cancelled", "Cancellation Rate", "Mean ADR")
+  ) %>%
+  kableExtra::kable_styling()
+```
 
 
 Across three market channels, Last Minute bookings have the lowest cancellation rates. Cancellation rates increase as lead time increases, with Other-Medium Term (50.66%) and External-Advance Term (43.53%) having the highest cancellation rates. External channels have high cancellation rates along with substantial adrs, implying that these bookings pose significant revenue risk for the hotel. 
@@ -156,6 +176,9 @@ Note: Cancellation rates for Corporate-Advance Term (n = 15, 0% cancellation rat
 
 We represented this information visually using a heatmap. 
 
+```{r   echo=FALSE}
+knitr::include_graphics("heatmap.png")
+```
 
 
 
@@ -173,24 +196,23 @@ Last Minute and Direct are the baseline categories while adr is the continuous n
 
 
 ```{r echo=FALSE}
-readRDS("resort_risk_table.rds") %>%
+readRDS("resort_table.rds") %>%
+  mutate(p.value = ifelse(p.value < 0.001, "<0.001", as.character(p.value))) %>%
   knitr::kable(
-    digits = 2,
-    col.names = c("Market Channel", "Lead Time Groups","Total Bookings", "Total Cancelled", "Cancellation Rate", "Mean ADR")
-  ) %>%
+    digits = 3,
+    col.names = c("Term", "Estimate", "Std.Error", "p-value")) %>%
+  kableExtra::row_spec(2, bold = TRUE, background = "#f3e8ff") %>%
+  kableExtra::row_spec(3:5, bold = TRUE, background = "#fff3cd"
+  )%>%
   kableExtra::kable_styling()
-
 
 ```
 
 
 Figure: Model estimates predicting log-odds of booking fulfilment; negative estimates indicate higher cancellation risk 
 
-```{r}
 
-```
 
-Figure: AUC value of the logistic regression model 
 
 ```{r echo=FALSE}
 knitr::include_graphics("roc_curve.png")
@@ -201,33 +223,41 @@ Figure: logistic regression model curve
 
 # Findings and Interpretation 
 
-```{r}
-
+```{r   echo=FALSE}
+readRDS("pred_table.rds") %>%
+  knitr::kable(
+    ) %>%
+  kableExtra::kable_styling()
 ```
 
 Figure: Table showing what the model predicts for each combination of market channel and lead time when adr is constant at €100.
 
-```{r}
+```{r echo=FALSE}
+readRDS("adr_table.rds") %>%
+  knitr::kable(
+    format = "html",
+    col.names = c("Market Channel", "Lead Time Groups","€100", "€200", "€300")
+  )
 
 ```
 
 Figure: Table showing how cancellation rates change when adr increases. 
 
-All predictors have a highly statistically significant negative estimate as they show a p value of less than 0.001, meaning higher room rates, longer lead times and non-direct market channels all increase the likelihood of cancellation relative to Last-Minute-Direct bookings. 
+- All predictors have a highly statistically significant negative estimate as they show a p value of less than 0.001, meaning higher room rates, longer lead times and non-direct market channels all increase the likelihood of cancellation relative to Last-Minute-Direct bookings. 
 
 
-The AUC value for the model is 0.705, meaning that the model correctly identifies a canceled booking as a higher risk than a kept booking 70.5% of the time. Therefore the ROC curve demonstrates moderate predictive power.
+- The AUC value for the model is 0.705, meaning that the model correctly identifies a canceled booking as a higher risk than a kept booking 70.5% of the time. Therefore the ROC curve demonstrates moderate predictive power.
 
-Last Minute-Direct bookings are predicted to have a 5.4% probability of cancellation, continuing the trend. This makes sense as last-minute bookers have less time to change their plans, and those who book directly are likely loyal customers. 
-
-
-Booking lead time shows the largest negative estimates, thus being the strongest predictor of cancellation risk. Holding adr constant at €100, predicted cancellation probability for Direct bookings rises from 5.4% (Last Minute) to 17.6% (Short Term), 21.2% (Medium Term), and 24.6% (Advance Term). Similarly for External bookings, the predicted cancellation probability rises from 10.4% (Last Minute) to 30.3% (Short Term), 35.5% (Medium Term) and 39.9% (Advance Term). 
+- Last Minute-Direct bookings are predicted to have a 5.4% probability of cancellation, continuing the trend. This makes sense as last-minute bookers have less time to change their plans, and those who book directly are likely loyal customers. 
 
 
-Relative to Direct bookings, all non-direct channels carry significantly higher cancellation risk. Holding adr constant, switching from Direct to External more than doubles the odds of cancellation, going from 21.2% to 35.5% in the Medium Term and from 24.6% to 39.9% in Advance Term. Other channel bookings similarly reach 48.5% (Medium Term) and 53.3% (Advance Term) while Corporate bookings reach 36.3% and 40.9% across the same windows. 
+- Booking lead time shows the largest negative estimates, thus being the strongest predictor of cancellation risk. Holding adr constant at €100, predicted cancellation probability for Direct bookings rises from 5.4% (Last Minute) to 17.6% (Short Term), 21.2% (Medium Term), and 24.6% (Advance Term). Similarly for External bookings, the predicted cancellation probability rises from 10.4% (Last Minute) to 30.3% (Short Term), 35.5% (Medium Term) and 39.9% (Advance Term). 
 
 
-Holding lead time and market channel constant, every €100 increase in adr raises the odds of cancellation by 55.7%. For an Advance Term-External Booking, raising the rate from €100 to €200 pushes predicted cancellation probability from 39.9% to 50.9%, showing that the hotel’s highest-revenue bookings also face the greatest cancellation risk. 
+- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation risk. Holding adr constant, switching from Direct to External more than doubles the odds of cancellation, going from 21.2% to 35.5% in the Medium Term and from 24.6% to 39.9% in Advance Term. Other channel bookings similarly reach 48.5% (Medium Term) and 53.3% (Advance Term) while Corporate bookings reach 36.3% and 40.9% across the same windows. 
+
+
+- Holding lead time and market channel constant, every €100 increase in adr raises the odds of cancellation by 55.7%. For an Advance Term-External Booking, raising the rate from €100 to €200 pushes predicted cancellation probability from 39.9% to 50.9%, showing that the hotel’s highest-revenue bookings also face the greatest cancellation risk. 
 
 
 # Recommendation 

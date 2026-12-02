@@ -193,8 +193,14 @@ resort_fit <- linear_reg() %>%
   set_engine("lm") %>%
   fit(avr_adr_resort ~ monthly_bookings, data = monthly_resort)
 tidy(resort_fit) 
-  glance(resort_fit) %>%
+ fit_info <- glance(resort_fit) 
+  
+  saveRDS(fit_info, "resort_fit.rds")
+  
+  
+  value <- fit_info %>%
   select(r.squared)
+  saveRDS(value, "rvalue.rds")
 ```
 
 
@@ -251,6 +257,8 @@ resort_2_fit <- linear_reg() %>%
 tidy(resort_2_fit)
 glance(resort_2_fit) %>%
   select(r.squared)
+
+
 
 ```
 
