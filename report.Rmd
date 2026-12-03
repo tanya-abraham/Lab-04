@@ -45,7 +45,7 @@ How can the Resort Hotel maximize booking revenue and reduce cancelled reservati
 2. Can cancellation rate be predicted using pre-arrival variables, and how accurate would this model be? 
 
 # Data Description
-Our analysis uses a publicly available dataset on Kaggle originally from the article 'Hotel Booking Demand Datasets', written by Nuno Antonio et al. for Data in Brief. The dataset includes 119,390 observations of 36 variables for a City Hotel and a Resort Hotel, where each booking is an observation between the 1st of July 2015 and 31st of August 2017. 
+Our analysis uses a publicly available dataset on Kaggle originally from the article 'Hotel Booking Demand Datasets', written by Nuno Antonio et al. The dataset includes 119,390 observations of 36 variables for a City and Resort Hotel, where each booking is an observation between the 1st of July 2015 and 31st of August 2017. 
 
 # Introduction
 Managing revenue is essential for hotels, where seasonal demand shifts and high cancellation rates affect earnings. This project investigates booking patterns, pricing and cancellation risks at a Portuguese resort hotel. Through data analysis, linear regression and logistic regression modelling, we evaluate seasonal trends in Average Daily Rate (ADR) and identify pre-arrival predictors of booking cancellations to provide policy recommendations. 
@@ -57,7 +57,7 @@ As we only analysed Resort Hotel, we filtered City hotel out and only selected c
 
 ## Question 1: What seasonal patterns emerge in booking demand and average daily rate (adr) and how strongly does monthly demand determine pricing?
 
-For the Resort Hotel to maximize revenue, room rates must align with booking demand. To investigate how the hotel could optimize its profitability, we analysed seasonal trends in pricing and demand and fitted a linear regression model using two engineered variables: 
+To investigate how the hotel could optimize its profitability, we analysed seasonal trends in pricing and demand and fitted a linear regression model using two engineered variables: 
 
 **(avr_adr_resort)** - Mean monthly adr per year excluding cancellations
 
@@ -70,7 +70,7 @@ knitr::include_graphics("mean_adr.png")
 ```
 **Graph 1**
 
-Graph 1 shows a consistent seasonal pattern across years: ADR peaks in August, declines throughout autumn and rises slightly in December. Furthermore, mean monthly ADR increases year after year while this seasonal curve remains the same, indicating that time of year influences pricing significantly. 
+Graph 1 shows a consistent seasonal pattern across years: ADR peaks in August, declines throughout autumn and rises slightly in December. Mean monthly ADR increases year after year while this seasonal curve remains the same, indicating that time of year influences pricing significantly. 
 
 ```{r  echo=FALSE}
 knitr::include_graphics("booking.png")
@@ -83,7 +83,7 @@ Graph 2 shows that booking volume does not mirror ADR. While in 2017 bookings cl
 
 ### Predictive Modelling
 
-To evaluate this relationship further, we fitted a linear regression model on 2016 data as this is the only complete year in the dataset. 
+To evaluate this relationship, we fitted a linear regression model on 2016 data as this is the only complete year in the dataset. 
 
 ### Results 
 
@@ -177,7 +177,7 @@ Across three market segments, Last Minute bookings have the lowest cancellation 
 
 **Note:** Cancellation rates for Corporate-Advance Term (n = 15, 0% cancellation rate) and Corporate-Medium Term (n = 32, 15.63% cancellation rate) rely on very small sample sizes. 
 
-We represented this information visually using a heatmap. 
+We visualised this information using a heatmap. 
 
 ```{r   echo=FALSE, out.width="75%", fig.align="center"}
 knitr::include_graphics("heatmap.png")
