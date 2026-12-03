@@ -409,6 +409,18 @@ ggsave("roc_curve.png", width = 5, height = 5, dpi = 300)
 
 ```
 
+```{r}
+# Sensitivity and Specificity 
+resort_preds <- augment(resort_fit, resort_test)
+
+
+resort_preds %>%
+  sens(truth = is_canceled, estimate = .pred_class)
+
+
+resort_preds %>%
+  spec(truth = is_canceled, estimate = .pred_class)
+```
 
 ```{r}
 # Findings summary for Lead Time and Channel 
