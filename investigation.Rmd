@@ -90,14 +90,14 @@ ggplot(
   geom_line() +
   geom_point()  +
   labs(
-    title = "Average ADR at a Resort Hotel by month",
+    title = "Monthly ADR (Resort Hotel)",
     subtitle = "Grouped by year",
     x = "Months",
     y = "Average ADR",
     col = "Year"
   )+
 
-  theme_minimal() +
+  theme_minimal(base_size = 9) +
   theme( axis.text.x = 
            element_text(angle = 45, 
                         hjust = 1)
@@ -140,13 +140,13 @@ ggplot(monthly_demand_resort,
   geom_line() +
   geom_point()  +
   labs(
-    title = "Resort Hotel Seasonal Booking Demand",
+    title = "Seasonal Booking Demand (Resort Hotel)",
     subtitle = "Monthly bookings compared across years",
     x = "Month",
     y = "Number of Bookings",
     col = "Year"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 9) +
   theme(
     axis.text.x = element_text(angle = 45, hjust = 1)
   )
@@ -181,7 +181,7 @@ ggplot(monthly_resort,
     x = "Monthly Booking Volume",
     y = "Average ADR"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 9)
 
 ggsave("demand_model.png", width = 5, height = 3, dpi = 300)
 ```
