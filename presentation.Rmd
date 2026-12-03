@@ -171,7 +171,8 @@ readRDS("resort_table.rds") %>%
   mutate(p.value = ifelse(p.value < 0.001, "<0.001", as.character(p.value))) %>%
   knitr::kable(
     digits = 3,
-    col.names = c("Term", "Estimate", "Std.Error", "p-value")) %>%
+    col.names = c("Term", "Estimate", "Std.Error", "p-value"),
+    caption = "Coefficient Table") %>%
   kableExtra::row_spec(2, bold = TRUE, background = "#f3e8ff") %>%
   kableExtra::row_spec(3:5, bold = TRUE, background = "#fff3cd"
   )
@@ -187,22 +188,23 @@ readRDS("resort_table.rds") %>%
 
 <div style="font-size: 0.72em;">
 
-<br>Varying cancellation rates holding ADR constant<br>
+
 ```{r echo=FALSE}
 readRDS("pred_table.rds") %>%
   knitr::kable(
     format = "html",
-    col.names = c("Market Segment", "Last Minute", "Short Term", "Medium Term", "Advance Term")
+    col.names = c("Market Segment", "Last Minute", "Short Term", "Medium Term", "Advance Term"),
+    caption = "Varying cancellation rates holding ADR constant"
   )
 ```
 
-<br>Varying cancellation rates depending on ADR<br>
 
 ```{r echo=FALSE}
 readRDS("adr_table.rds") %>%
   knitr::kable(
     format = "html",
-    col.names = c("Market Segment", "Lead Time Groups","€100", "€200", "€300")
+    col.names = c("Market Segment", "Lead Time Groups","€100", "€200", "€300"), 
+    caption = "Varying cancellation rates depending on ADR"
   )
 
 ```
