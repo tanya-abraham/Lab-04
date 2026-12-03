@@ -157,7 +157,7 @@ knitr::include_graphics("stackedbarchart.png")
 ```
 **Graph 4**
 
-1. The External market has the highest bookings with 25,201 bookings. It also generates the largest absolute number of cancellations (7386), translating to a 29.3% cancellation rate. 
+1. The External market has the highest bookings with 25,201 bookings. It also generates the largest absolute number of cancellations (7,386), translating to a 29.3% cancellation rate. 
 2. The Other segment experiences the highest cancellation rate at 41.5%. 
 3. Direct bookings and Corporate bookings show substantially lower cancellation rates. 
 
@@ -229,6 +229,7 @@ knitr::include_graphics("roc_curve.png")
 ```{r   echo=FALSE}
 readRDS("pred_table.rds") %>%
   knitr::kable(
+    col.names = c("Market Segment", "Last Minute", "Short Term", "Medium Term", "Advance Term")
     ) %>%
   kableExtra::kable_styling()
 ```
