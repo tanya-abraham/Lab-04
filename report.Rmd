@@ -256,10 +256,10 @@ readRDS("adr_table.rds") %>%
 - Booking lead time shows the largest negative estimates, thus being the strongest predictor of cancellation risk. Holding adr constant at €100, predicted cancellation probability for Direct bookings rises from 5.4% (Last Minute) to 17.6% (Short Term), 21.2% (Medium Term), and 24.6% (Advance Term). Similarly for External bookings, the predicted cancellation probability rises from 10.4% (Last Minute) to 30.3% (Short Term), 35.5% (Medium Term) and 39.9% (Advance Term). 
 
 
-- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation risk. Holding adr constant, switching from Direct to External more than doubles the odds of cancellation, raising predicted probability from 21.2% to 35.5% in the Medium Term and from 24.6% to 39.9% in Advance Term. Other channel bookings similarly reach 48.5% (Medium Term) and 53.3% (Advance Term) while Corporate bookings reach 36.3% and 40.9% across the same windows. 
+- Relative to Direct bookings, all non-direct channels carry significantly higher cancellation risk. Holding ADR constant, switching from Direct to External more than doubles the odds of cancellation, raising predicted probability from 21.2% to 35.5% in the Medium Term and from 24.6% to 39.9% in Advance Term. Other channel bookings similarly reach 48.5% (Medium Term) and 53.3% (Advance Term) while Corporate bookings reach 36.3% and 40.9% across the same windows. 
 
 
-- Holding lead time and Market Segment constant, every €100 increase in adr raises the odds of cancellation by 55.7%. For an Advance Term-External Booking, raising the rate from €100 to €200 pushes predicted cancellation probability from 39.9% to 50.9%, showing that the hotel’s highest-revenue bookings also face the greatest cancellation risk. 
+- Holding lead time and Market Segment constant, every €100 increase in ADR raises the odds of cancellation by 55.7%. For an Advance Term-External Booking, raising the rate from €100 to €200 pushes predicted cancellation probability from 39.9% to 50.9%, showing that the hotel’s highest-revenue bookings also face the greatest cancellation risk. 
 
 
 ### Recommendation 
