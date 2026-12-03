@@ -240,15 +240,9 @@ Considering that long lead time and high-ADR bookings from non-direct channels p
 - Data is .red[**observational**]; model cannot predict how many guests would be deterred from booking because of strict non-refundable deposits.
 - Lead time and Market Segment groupings are .red[**arbitrary**]. 
 - Model assumes that an increase in ADR affects all guests the .red[**same way**] when in reality a Corporate guest probably views an increase in ADR differently from a regular leisure traveller. 
-- The model could be .red[**strengthened**] by using the previous_cancellations variable as this indicates guests’ previous behaviour along with other variables like total_of_special_requests that might indicate how committed the guest is to their visit.
+- The model could be .red[**strengthened**] by using the `previous_cancellations` variable as this indicates guests’ previous behaviour along with other variables like `total_of_special_requests` that might indicate how committed the guest is to their visit.
 
 ]
-
----
-
-# Gen AI Disclaimer 
-
-We used Gemini to fix merge conflicts and help with data analysis.
 
 
 
