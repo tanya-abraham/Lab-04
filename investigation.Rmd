@@ -452,7 +452,7 @@ adr_grid <- expand_grid(
   adr = c(100, 200, 300)
 )
 
-adr_table <- augment(resort_fit, new_data = adr_grid) %>%
+adr_table <- augment(resort_fit, adr_grid) %>%
   mutate(
     adr_label = paste0("€", adr),
     cancel_prob = paste0(sprintf("%.1f", .pred_1 * 100), "%")
