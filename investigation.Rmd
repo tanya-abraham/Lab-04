@@ -269,7 +269,7 @@ glance(resort_2_fit) %>%
 
 # Sorting Resort Hotel bookings 
 
-resort_hb_q3 <- hotel_booking %>%
+resort_hb <- hotel_booking %>%
   filter(hotel == "Resort Hotel") %>%
   mutate(
   lead_time_groups = case_when(
@@ -288,7 +288,7 @@ resort_hb_q3 <- hotel_booking %>%
 
 # Creating risk table 
 
-resort_risk_table <- resort_hb_q3 %>%
+resort_risk_table <- resort_hb %>%
   group_by(market_channel, lead_time_groups) %>%
   summarise(
     total_bookings = n(),
@@ -348,7 +348,7 @@ library(tidyverse)
 
 library(tidymodels)
 
-resort_model <- resort_hb_q3 %>%
+resort_model <- resort_hb %>%
   mutate(
     is_canceled = factor(is_canceled, levels = c("1", "0")),
     lead_time_groups = factor(
@@ -472,7 +472,7 @@ saveRDS(adr_table, "adr_table.rds")
 ```{r}
 #Percentage of cancellations by distribution channel for resort hotel
 
-cancellations_by_segment_resort <- resort_hb_q3 %>%
+cancellations_by_segment_resort <- resort_hb %>%
   group_by(market_channel) %>%
   summarise(
     total_number_bookings_resort = n(),
