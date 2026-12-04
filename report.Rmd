@@ -290,8 +290,7 @@ We used Gemini to fix merge conflicts and help with data analysis.
 
 # References
 
-Hotel booking. Mojtaba (2021). 
-https://www.kaggle.com/datasets/mojtaba142/hotel-booking 
+Antonio, N. et al. (2019). Hotel booking demand datasets. Data in Brief, 22, 41–49. https://doi.org/10.1016/j.dib.2018.11.126
 
 
 
